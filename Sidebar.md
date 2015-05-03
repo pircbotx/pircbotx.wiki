@@ -6,7 +6,7 @@
 
 ### Reference ###
 
-[Downloads](Downloads.md)
+[Downloads](Downloads)
 
 [Major differences from PircBot](DifferencesFromPircBot.md)
 
