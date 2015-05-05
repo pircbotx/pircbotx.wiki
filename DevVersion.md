@@ -1,4 +1,4 @@
-![https://thelq.ci.cloudbees.com/job/PircBotX/badge/icon?.jpg](https://thelq.ci.cloudbees.com/job/PircBotX/badge/icon?.jpg) ([Jenkins Build Server](https://thelq.ci.cloudbees.com/job/PircBotX/))
+[![Build Status](https://travis-ci.org/TheLQ/pircbotx.svg?branch=list)](https://travis-ci.org/TheLQ/pircbotx)
 
 Bug fixes and features are being constantly added to PircBotX. The snapshot version allows you test the new changes and make PircBotX better.
 
