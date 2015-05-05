@@ -1,4 +1,4 @@
-[![Build Status](https://travis-ci.org/TheLQ/pircbotx.svg?branch=list)](https://travis-ci.org/TheLQ/pircbotx)
+[![Build Status](https://travis-ci.org/TheLQ/pircbotx.svg?branch=master)](https://travis-ci.org/TheLQ/pircbotx)
 
 Bug fixes and features are being constantly added to PircBotX. The snapshot version allows you test the new changes and make PircBotX better.
 
