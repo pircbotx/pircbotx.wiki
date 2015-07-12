@@ -6,7 +6,7 @@ Bug fixes and features are being constantly added to PircBotX. The snapshot vers
 
 # Development Javadocs #
 
-Most recent javadocs are available [here](http://site.pircbotx.googlecode.com/hg/apidocs/index.html).
+Most recent javadocs are available [here](http://thelq.github.io/pircbotx/latest/apidocs/index.html).
 
 # Configuration - Maven #
 

@@ -2,9 +2,9 @@ Information about new features and bugfixes in each PircBotX release
 
 ## 2.1 - In Development ##
 
-Want to upgrade early? Head over to [DevVersion](DevVersion.md) for information on how.
+Want to upgrade early? Head over to [DevVersion] for information on how.
 
-Note until release this section might be out of date. [For the most recent changes see the repository commit log](http://code.google.com/p/pircbotx/source/list)
+Note until release this section might be out of date. [For the most recent changes see the repository commit log](https://github.com/TheLQ/pircbotx/commits/master)
 
 The long awaited 2.1 release is almost here. Contains a ton of new features and bugfixes to finally make the 2.X release stable.
 
@@ -13,19 +13,19 @@ The long awaited 2.1 release is almost here. Contains a ton of new features and 
     1. User represents an active user PircBotX is tracking
     1. UserChannelDao now only contains actual users PircBotX discovers instead of everything that potentially had a name (eg "irc.yourserver.net" was considered a user since it sent messages)
     1. All relevant events now have an additional immutable @NonNull getUserHostmask or getRecipientHostmask methods.
-    1. [Issue #211](https://code.google.com/p/pircbotx/issues/detail?id=#211): Also supports Extban prefixes, eg extban:nick or extban:nick!login@hostmask
+    1. Issue #211: Also supports Extban prefixes, eg extban:nick or extban:nick!login@hostmask
     1. CHANGE: Event.getUser() or getRecipient() is NOT guaranteed to be Non-Null since the user may not be tracked by UserChannelDao
     1. CHANGE: UserChannelDao.getUser() and getChannel() now THROW a detailed exception if the user or channel does not exist. This is much better alternative to NullPointerExceptions which lack relevant detail. To check validity use UserChannelDao.containsUser() and .containsChannel()
     1. CHANGE: UserChannelDao methods will not accept null parameters
-  1. **IMPROVEMENT [Issue #212](https://code.google.com/p/pircbotx/issues/detail?id=#212): `<PircBotX>` Generics Reform**
+  1. **IMPROVEMENT Issue #212: `<PircBotX>` Generics Reform**
     1. All `<B extends PircBotX>` generic class parameters have been REMOVED from Events, Listeners, Configuration, ConfigurationBuilder, DCC FileTransfers, etc
     1. Using an extended PircBotX class is still supported with the better `"MyCustomBot bot = event.getBot();"` or `"event.<MyCustomBot>getBot().doStuff();"` equivalents. This applies to any method that returns PircBotX
     1. This was a rarely used feature with a huge cost in API code complexity. Casting internally works just as well and is significantly cleaner
     1. BUGFIX: If you did not explicitly extend the `<PircBotX>` version of ListenerAdapter, events that returned collections, eg `List<User>` or `Set<Channel>`, only returned `List<Object>` or `Set<Object>` due to type erasure. Now with generics removed, collections are properly returned with their type
   1. **IMPROVEMENT: Better Connecting/Reconnecting Handling**
-    1. CHANGE [Issue #157](https://code.google.com/p/pircbotx/issues/detail?id=#157): Configuration.setServer(), .setServerHostmask(), and .setServerPort() have been removed in favor of addServer() and .getServers(), a list of hostnames and ports to try to connect to. For example, you could try irc.freenode.net:6667, irc.freenode.net:8000, card.freenode.net:6667 in case the port is blocked on the end-users firewall or the server is down. This also helps with smaller networks that might not have all servers on one global subdomain
+    1. CHANGE Issue #157: Configuration.setServer(), .setServerHostmask(), and .setServerPort() have been removed in favor of addServer() and .getServers(), a list of hostnames and ports to try to connect to. For example, you could try irc.freenode.net:6667, irc.freenode.net:8000, card.freenode.net:6667 in case the port is blocked on the end-users firewall or the server is down. This also helps with smaller networks that might not have all servers on one global subdomain
     1. FEATURE: New configuration option .setAutoReconnectDelay() and .setAutoReconnectAttempts()
-    1. FEATURE [Issue #207](https://code.google.com/p/pircbotx/issues/detail?id=#207) ConnectAttemptFailedEvent: Dispatched when the whole attempt fails. Contains a map of exceptions encountered when connecting and the number of remaining attempts
+    1. FEATURE Issue #207 ConnectAttemptFailedEvent: Dispatched when the whole attempt fails. Contains a map of exceptions encountered when connecting and the number of remaining attempts
     1. A connection attempt means for each server hostname and port, look up the IP addresses and try to connect to each of them until exausted. If still not connected dispatch a ConnectAttemptFailedEvent and if `autoReconnect` is disabled, throw an IOException
     1. If `autoReconnect` is enabled wait `autoReconnectDelay` ms and repeat the above process again. If still not connected after `autoReconnectAttempts`, then throw an IOException
   1. Nickserv detection
@@ -41,14 +41,14 @@ The long awaited 2.1 release is almost here. Contains a ton of new features and 
     1. IdentServer.setServerLocalAddress() and .getServerLocalAddress() to configure IdentServer's bind address
     1. OutputChannel.invite(string) and .invite(user)
     1. WhoisEvent.isExists() to handle users that do not exist
-    1. [Issue #155](https://code.google.com/p/pircbotx/issues/detail?id=#155): ActionEvent, MessageEvent, and NoticeEvent .respondChannel() and .respondPrivateMessage()
+    1. Issue #155: ActionEvent, MessageEvent, and NoticeEvent .respondChannel() and .respondPrivateMessage()
     1. Protected callback method MultiBotManager.executeBot()
     1. Send/RecieveFileTransfer.getFileSize()
     1. ConfigurationBuilder.replaceCoreHooksListener() to easily replace the built in CoreHooks implementation
     1. WhoisEvent.getAwayMessage()
-    1. [Issue #205](https://code.google.com/p/pircbotx/issues/detail?id=#205): ActionEvent, MessageEvent, and NoticeEvent .channelSource() to support channel mode messages, eg "PRIVMSG +#channel :only voiced users will see this". The default supported prefixes can be changed with ConfigurationBuilder.setChannelModeMessagePrefixes()
+    1. Issue #205: ActionEvent, MessageEvent, and NoticeEvent .channelSource() to support channel mode messages, eg "PRIVMSG +#channel :only voiced users will see this". The default supported prefixes can be changed with ConfigurationBuilder.setChannelModeMessagePrefixes()
     1. Colors.ITALICS for italicized text
-    1. [Issue #168](https://code.google.com/p/pircbotx/issues/detail?id=#168): Colors.LOOKUP\_TABLE map and Colors.lookup() to lookup colors by String instead of compile-time field
+    1. Issue #168: Colors.LOOKUP\_TABLE map and Colors.lookup() to lookup colors by String instead of compile-time field
     1. UserChannelDao.channelExists() and .userExists() have been deprecated in favor of the more standard .containsChannel() and .containsUser() matching the Java Collections API
     1. IncomingFileTransferEvent.acceptAndTransfer() and OutputUser.dccFileAndTransfer() for accepting the request and transfering the file in one call
     1. GenericMessageEvent.respondPrivateMessage() to PM the user directly. This interface is implemented in MessageEvent, ActionEvent, and NoticeEvent
@@ -58,17 +58,17 @@ The long awaited 2.1 release is almost here. Contains a ton of new features and 
     1. Deprecated SetChannelBanEvent.getHostmask() in favor of clearer .getBanHostmask()
   1. FEATURE: The following new Events were added:
     1. OutputEvent: Dispatched for every line sent to the server
-    1. [Issue #178](https://code.google.com/p/pircbotx/issues/detail?id=#178) BanListEvent: List of banned users from "MODE #channel b"
+    1. Issue #178 BanListEvent: List of banned users from "MODE #channel b"
   1. FEATURE: User.registeredAs and User.isVerified now support 307 and 330 with no name responses in WHOIS
-  1. FEATURE [Issue #184](https://code.google.com/p/pircbotx/issues/detail?id=#184): Added parsing of EXTBAN from 004 in ServerInfo
+  1. FEATURE Issue #184: Added parsing of EXTBAN from 004 in ServerInfo
   1. FEATURE: Javadocs have been added for significantly more methods
   1. FEATURE: Adjusted WaitForQueue.waitFor() method signatures to allow for more use cases to compile
   1. FEATURE: Added PircBotX.getBotId() and connection string to slf4j MDC
   1. FEATURE: PircBotX implements Closable for special situations where the bot needs to be shut down immedately instead of gracefully with bot.send().quitServer()
-  1. IMPROVEMENT [Issue #206](https://code.google.com/p/pircbotx/issues/detail?id=#206): IPv6 DCC will now send full IPv6 addresses instead of a converted BigInteger. At least one other client sends the full IPv6 address and it makes significantly more sense
+  1. IMPROVEMENT Issue #206: IPv6 DCC will now send full IPv6 addresses instead of a converted BigInteger. At least one other client sends the full IPv6 address and it makes significantly more sense
   1. IMPROVEMENT: Cleaned up output stack traces so they are clearer and say what line caused the problem
   1. IMPROVEMENT: Improved handling of servers that don't support CAP LS
-  1. IMPROVEMENT [Issue #200](https://code.google.com/p/pircbotx/issues/detail?id=#200): Validate autoJoin channels in Configuration before they throw NPEs during connect
+  1. IMPROVEMENT Issue #200: Validate autoJoin channels in Configuration before they throw NPEs during connect
   1. IMPROVEMENT: Optimized creating User/ChannelSnapshots by not creating duplicate snapshots of Users and Channels
   1. IMPROVEMENT: More nullchecks and String isBlank() checks have been added for various method parameters to prevent potential bugs
   1. IMPROVEMENT: PircBotX now compiles with -Xlint:unchecked and -Xlint:deprecated
@@ -80,36 +80,36 @@ The long awaited 2.1 release is almost here. Contains a ton of new features and 
   1. BUGFIX: Fixed UserChannelDao Snapshots which lost all relationship information
   1. BUGFIX: Removed old channel parameters to methods in OutputChannel
   1. BUGFIX: PircBotX cleans up its entry in IdentServer when disconnecting
-  1. BUGFIX [Issue #165](https://code.google.com/p/pircbotx/issues/detail?id=#165): Fixed OutputChannel.setMode not adding spaces after channel name
-  1. BUGFIX [Issue #159](https://code.google.com/p/pircbotx/issues/detail?id=#159): Fixed DCC file transfers always requiring a transfer token
+  1. BUGFIX Issue #165: Fixed OutputChannel.setMode not adding spaces after channel name
+  1. BUGFIX Issue #159: Fixed DCC file transfers always requiring a transfer token
   1. BUGFIX: Fixed handleACK returning false even if supported in SASLCapHandler
-  1. BUGFIX [Issue #167](https://code.google.com/p/pircbotx/issues/detail?id=#167): Configuration.buildForServer now uses correct parameters
-  1. BUGFIX [Issue #172](https://code.google.com/p/pircbotx/issues/detail?id=#172): Empty AWAY messages no longer throw IndexOutofBoundsException
+  1. BUGFIX Issue #167: Configuration.buildForServer now uses correct parameters
+  1. BUGFIX Issue #172: Empty AWAY messages no longer throw IndexOutofBoundsException
   1. BUGFIX: Closing an IdentServer no longer throws socket closed exceptions
-  1. BUGFIX [Issue #173](https://code.google.com/p/pircbotx/issues/detail?id=#173): IdentServer now responds to requests with correct lines
+  1. BUGFIX Issue #173: IdentServer now responds to requests with correct lines
   1. BUGFIX: IdentServer now sends NO-USER responses in the correct format
   1. BUGFIX: Fixed handling of malformed 004 info lines (thanks to Hitakashi for the report)
   1. BUGFIX: Fixed isVerified returning false when registeredAs was empty (thanks to  giovannimoonen1 for the report)
-  1. BUGFIX [Issue #182](https://code.google.com/p/pircbotx/issues/detail?id=#182): WHOIS responses are now case-insenstive
+  1. BUGFIX Issue #182: WHOIS responses are now case-insenstive
   1. BUGFIX: Fixed OutputChannel.invite(channel) reversing the order in the response
-  1. BUGFIX [Issue #198](https://code.google.com/p/pircbotx/issues/detail?id=#198): NickAlreadyInUseEvent can be dispatched anywhere instead of just while connecting
-  1. BUGFIX [Issue #202](https://code.google.com/p/pircbotx/issues/detail?id=#202): Fixed deadlock in ThreadedListenerManager during shutdown
+  1. BUGFIX Issue #198: NickAlreadyInUseEvent can be dispatched anywhere instead of just while connecting
+  1. BUGFIX Issue #202: Fixed deadlock in ThreadedListenerManager during shutdown
   1. BUGFIX: Unused option IrcException.Reason.ReconnectBeforeConnect removed
   1. BUGFIX: Fixed OutputChannel.invite() which reversed the channels sent to the server
-  1. BUGFIX [Issue #191](https://code.google.com/p/pircbotx/issues/detail?id=#191): Failed WHOIS replies no longer throw a NullPointerException
+  1. BUGFIX Issue #191: Failed WHOIS replies no longer throw a NullPointerException
   1. BUGFIX: Only add info to slf4j's MDC for Listeners when there's actually a bot
-  1. BUGFIX [Issue #204](https://code.google.com/p/pircbotx/issues/detail?id=#204): Fixed WaitForQueue not returning null after timeout was exceeded
-  1. BUGFIX [Issue #196](https://code.google.com/p/pircbotx/issues/detail?id=#196): Fixed NullPointerException on non-standard DCC RESUME requests
-  1. BUGFIX [Issue #209](https://code.google.com/p/pircbotx/issues/detail?id=#209): Fixed user renaming bug causing internal DAO maps to fall out of sync
+  1. BUGFIX Issue #204: Fixed WaitForQueue not returning null after timeout was exceeded
+  1. BUGFIX Issue #196: Fixed NullPointerException on non-standard DCC RESUME requests
+  1. BUGFIX Issue #209: Fixed user renaming bug causing internal DAO maps to fall out of sync
   1. BUGFIX: WhoisEvent.getChannels() will now return an empty list by default instead of null
 
 ## 2.0.1 - December 3rd, 2013 ##
 
 This is intended to be a pure bugfix and improvement release to stabilize 2.0.
 
-  1. BUGFIX [Issue #150](https://code.google.com/p/pircbotx/issues/detail?id=#150): Correctly handle and parse 324 RPL\_CHANNELMODEIS mode parameters
-  1. BUGFIX [Issue #151](https://code.google.com/p/pircbotx/issues/detail?id=#151): Correctly handle cases where full name is missing from WHO replies (thanks to danny.vanheumen for the patch)
-  1. BUGFIX [Issue #154](https://code.google.com/p/pircbotx/issues/detail?id=#154): Mark reconnectStopped volatile to prevent Hotspot from optimizing the check away
+  1. BUGFIX Issue #150: Correctly handle and parse 324 RPL\_CHANNELMODEIS mode parameters
+  1. BUGFIX Issue #151: Correctly handle cases where full name is missing from WHO replies (thanks to danny.vanheumen for the patch)
+  1. BUGFIX Issue #154: Mark reconnectStopped volatile to prevent Hotspot from optimizing the check away
   1. BUGFIX: Some unknown lines were not sent to CAP handlers (thanks to cotay for the bug report)
   1. BUGFIX: WEBIRC parameters are now verified upon building the configuration
   1. BUGFIX: Removed lingering channel parameter on OutputChannel.unBan (thanks to zack8649 for the report)
@@ -198,14 +198,14 @@ Most of these changes are a result of finally splitting up the monstrous PircBot
   1. FEATURE: Can now easily determine a User's level in the channel with new UserLevel enum and User.getUserLevels()
   1. FEATURE: User and Channel plus the new UserChannelDao and UserChannelMap can create snapshots of themselves. These are passed to PartEvent, QuitEvent, and DisconnectEvent
   1. FEATURE: New generic classes GenericUserEvent, GenericChannelEvent, and GenericChannelUserEvent
-  1. FEATURE: [Issue #136](https://code.google.com/p/pircbotx/issues/detail?id=#136) Added support for specifying realname
-  1. FEATURE: [Issue #140](https://code.google.com/p/pircbotx/issues/detail?id=#140) New event NickAlreadyInUseEvent
+  1. FEATURE: Issue #136 Added support for specifying realname
+  1. FEATURE: Issue #140 New event NickAlreadyInUseEvent
   1. FEATURE: Exceptions encountered during disconnect are reported in DisconnectEvent
   1. FEATURE: Lookup of users and channels by name is now case-insensitive.
-  1. FEATURE: [Issue #143](https://code.google.com/p/pircbotx/issues/detail?id=#143) New dedicated expandable mode handler system
+  1. FEATURE: Issue #143 New dedicated expandable mode handler system
   1. FEATURE: Store away messages in User with getUser()
   1. FEATURE: Added support for CAP away-notify
-  1. FEATURE: [Issue #145](https://code.google.com/p/pircbotx/issues/detail?id=#145) Added callback method for DCC File transfers for users who want to customize output throttling
+  1. FEATURE: Issue #145 Added callback method for DCC File transfers for users who want to customize output throttling
   1. IMPROVEMENT: **Massive performance increases**
     1. Server line processing now significantly faster
     1. ListenerAdapter no longer uses reflection to call event methods. Users who extended ListenerAdapter to add support for custom events need to make the same change
@@ -261,7 +261,7 @@ Most of these changes are a result of finally splitting up the monstrous PircBot
 
 ## 1.9 - April 7th, 2013 ##
 
-This version adds support for [IRCv3](http://ircv3.atheme.org/) [this Features section CAP Negotiation](Features#*_NEW_*_CAP_Support.md), allowing you to use [SASL authentication](https://code.google.com/p/pircbotx/wiki/Features#SASL_Authentication) or the many other CAP features.
+This version adds support for [IRCv3](http://ircv3.atheme.org/) [this Features section CAP Negotiation](Features#*_NEW_*_CAP_Support.md), allowing you to use [Documentation](Documentation#sasl-authentication) or the many other CAP features.
 
 Other changes include better support for proxies, a better WaitForQueue class, and several bugfixes.
 
@@ -280,8 +280,8 @@ Other changes include better support for proxies, a better WaitForQueue class, a
     1. PircBotX will now shutdown the bot if any exception occurs during connect() except for IrcException's and NickAlreadyInUseException's
   1. BUGFIX: Some IRC clients send filenames in quotes in DCC SEND, which broke anything relying on DccFileTransfer.getFilename(). These are now removed
   1. BUGFIX: Channel.getMode() always asked the server for the current mode, regardless if it had a known good mode locally
-  1. BUGFIX: [Issue #91](https://code.google.com/p/pircbotx/issues/detail?id=#91): Reverted channel owner detection to ~ prefix
-  1. BUGFIX: [Issue #111](https://code.google.com/p/pircbotx/issues/detail?id=#111): ListenerAdapter no long throws an NPE when dispatching a custom event
+  1. BUGFIX: Issue #91: Reverted channel owner detection to ~ prefix
+  1. BUGFIX: Issue #111: ListenerAdapter no long throws an NPE when dispatching a custom event
   1. ENHANCEMENT: Small code cleanup, marking several protected classes static and several fields that should never change final
   1. ENHANCEMENT: Javadoc updates
   1. ENHANCEMENT: Bumped all dependency and plugin versions in POM
@@ -292,49 +292,49 @@ Other changes include better support for proxies, a better WaitForQueue class, a
 Lots of new features and bugfixes added. We also have a new developer, entityreborn! With a second developer expect many improvements to come in future versions.
 
 Other changes:
-  * There is now 2 24/7 bots in the #pircbotx channel on irc.freenode.net that show what Pircbotx can do: TheLQ-Jenkins, a bot that posts when builds are happening (This is the [Jenkins IRC plugin](https://wiki.jenkins-ci.org/display/JENKINS/IRC+Plugin) that uses PircBotX as its IRC library) and [TheLQ-Pircbotx](https://code.google.com/p/lq-projects/source/list?repo=thelq-pircbotx), my own example bot
+  * There is now 2 24/7 bots in the #pircbotx channel on irc.freenode.net that show what Pircbotx can do: TheLQ-Jenkins, a bot that posts when builds are happening (This is the [Jenkins IRC plugin](https://wiki.jenkins-ci.org/display/JENKINS/IRC+Plugin) that uses PircBotX as its IRC library) and TheLQ-Pircbotx, my own example bot
   * PircBotX is now being managed by a private Jenkins server
     * Snapshots should now be deployed a maximum of 10 minutes after a commit has been pushed into the repo. This should now be much more reliable than saying "I'll push out a snapshot tonight" and it maybe not happening
     * Its now built with JDK5 so any incompatibilities that might of snuck through because they are JDK6 or 7 only are now detected
   * The project lombok plugin now should run a lot less when building since its the plugin has been changed from hacky maven-exec-plugin to -lombok-maven-plugin and the attached phase has been changed to process-sources
 
 Changelog:
-  1. [Issue #106](https://code.google.com/p/pircbotx/issues/detail?id=#106): Fixed bug where internal nick wasn't always set correctly, mainly when using bouncers
-  1. New class [ReplayServer](http://site.pircbotx.googlecode.com/hg-history/1.8/apidocs/org/pircbotx/impl/ReplayServer.html) which can replay raw logs to a bot. Will be very useful for debugging
-  1. Fixed bug where the temporary Listener created in [PircBotX.identify()](http://site.pircbotx.googlecode.com/hg-history/1.8/apidocs/org/pircbotx/PircBotX.html#identify%28java.lang.String%29) could prematurely delete itself if another bot using the same ListenerManager received a nickserv response
-  1. [Issue #99](https://code.google.com/p/pircbotx/issues/detail?id=#99): Any ERROR line received causes the bot to shutdown immediately
-  1. New method [PircBotX.setWebIrcUsername()](http://site.pircbotx.googlecode.com/hg-history/1.8/apidocs/org/pircbotx/PircBotX.html#setWebIrcUsername%28java.lang.String%29), used to always be cgiirc
-  1. [PircBotX.VERSION](http://site.pircbotx.googlecode.com/hg-history/1.8/apidocs/org/pircbotx/PircBotX.html#VERSION) is now updated as part of the build process making it significantly more accurate
-  1. Updated Thread naming for [BackgroundListnerManager's](http://site.pircbotx.googlecode.com/hg-history/1.8/apidocs/org/pircbotx/hooks/managers/BackgroundListenerManager.html) pool
-  1. [Issue #96](https://code.google.com/p/pircbotx/issues/detail?id=#96): Updated handling of ListenerManagers
+  1. Issue #106: Fixed bug where internal nick wasn't always set correctly, mainly when using bouncers
+  1. New class [ReplayServer](http://thelq.github.io/pircbotx/1.8/apidocs/org/pircbotx/impl/ReplayServer.html) which can replay raw logs to a bot. Will be very useful for debugging
+  1. Fixed bug where the temporary Listener created in [PircBotX.identify()](http://thelq.github.io/pircbotx/1.8/apidocs/org/pircbotx/PircBotX.html#identify%28java.lang.String%29) could prematurely delete itself if another bot using the same ListenerManager received a nickserv response
+  1. Issue #99: Any ERROR line received causes the bot to shutdown immediately
+  1. New method [PircBotX.setWebIrcUsername()](http://thelq.github.io/pircbotx/1.8/apidocs/org/pircbotx/PircBotX.html#setWebIrcUsername%28java.lang.String%29), used to always be cgiirc
+  1. [PircBotX.VERSION](http://thelq.github.io/pircbotx/1.8/apidocs/org/pircbotx/PircBotX.html#VERSION) is now updated as part of the build process making it significantly more accurate
+  1. Updated Thread naming for [BackgroundListnerManager's](http://thelq.github.io/pircbotx/1.8/apidocs/org/pircbotx/hooks/managers/BackgroundListenerManager.html) pool
+  1. Issue #96: Updated handling of ListenerManagers
     1. Allow core pool threads to time out
-    1. New method [ThreadedListenerManager.shutdown()](http://site.pircbotx.googlecode.com/hg-history/1.8/apidocs/org/pircbotx/hooks/managers/ThreadedListenerManager.html#shutdown%28%29) for users that need to manually shutdown its internal Thread pool
-    1. ListenerManager is now lazy loaded so a [ThreadedListenerManager](http://site.pircbotx.googlecode.com/hg-history/1.8/apidocs/org/pircbotx/hooks/managers/ThreadedListenerManager.html) isn't created by default when a custom ListenerManager is going to be used anyway
-  1. [Issue #97](https://code.google.com/p/pircbotx/issues/detail?id=#97): New event [SocketConnectEvent](http://site.pircbotx.googlecode.com/hg-history/1.8/apidocs/org/pircbotx/hooks/events/SocketConnectEvent.html), allows for Listeners to run much earlier in the connect process
-  1. [Issue #95](https://code.google.com/p/pircbotx/issues/detail?id=#95): Fixed bug where [PartEvent](http://site.pircbotx.googlecode.com/hg-history/1.8/apidocs/org/pircbotx/hooks/events/PartEvent.html) wasn't dispatched when it was the bot that parted the channel
-  1. [MultiBotManager](http://site.pircbotx.googlecode.com/hg-history/1.8/apidocs/org/pircbotx/MultiBotManager.html) updates:
+    1. New method [ThreadedListenerManager.shutdown()](http://thelq.github.io/pircbotx/1.8/apidocs/org/pircbotx/hooks/managers/ThreadedListenerManager.html#shutdown%28%29) for users that need to manually shutdown its internal Thread pool
+    1. ListenerManager is now lazy loaded so a [ThreadedListenerManager](http://thelq.github.io/pircbotx/1.8/apidocs/org/pircbotx/hooks/managers/ThreadedListenerManager.html) isn't created by default when a custom ListenerManager is going to be used anyway
+  1. Issue #97: New event [SocketConnectEvent](http://thelq.github.io/pircbotx/1.8/apidocs/org/pircbotx/hooks/events/SocketConnectEvent.html), allows for Listeners to run much earlier in the connect process
+  1. Issue #95: Fixed bug where [PartEvent](http://thelq.github.io/pircbotx/1.8/apidocs/org/pircbotx/hooks/events/PartEvent.html) wasn't dispatched when it was the bot that parted the channel
+  1. [MultiBotManager](http://thelq.github.io/pircbotx/1.8/apidocs/org/pircbotx/MultiBotManager.html) updates:
     1. MultiBotManager.createBot() methods now return a BotBuilder to automatically do things like join channels. In future versions more builder methods will probably be added
     1. Fixed bug where name set in constructor wasn't actually set in bots
-  1. [Issue #91](https://code.google.com/p/pircbotx/issues/detail?id=#91): Fixed [Channel.getOwners()](http://site.pircbotx.googlecode.com/hg-history/1.8/apidocs/org/pircbotx/Channel.html#getOwners%28%29) to use the correct flag to determine if a user is an owner
-  1. [Issue #92](https://code.google.com/p/pircbotx/issues/detail?id=#92) and [Issue #94](https://code.google.com/p/pircbotx/issues/detail?id=#94): [User.isVerified()](http://site.pircbotx.googlecode.com/hg-history/1.8/apidocs/org/pircbotx/User.html#isVerified%28%29) tried to use wrong information to guess if the user is verified. Unfortunately the only way to get this information is to query the user with WHOIS. isVerified() is now a utility method that does this, with warnings that it is expensive
-  1. [Issue #93](https://code.google.com/p/pircbotx/issues/detail?id=#93): Added new method [PircBotX.getUsers()](http://site.pircbotx.googlecode.com/hg-history/1.8/apidocs/org/pircbotx/PircBotX.html#getUsers%28%29) to get all users the bot is aware of
-  1. [Issue #88](https://code.google.com/p/pircbotx/issues/detail?id=#88): New method [WhoisEvent.getRegisteredAs()](http://site.pircbotx.googlecode.com/hg-history/1.8/apidocs/org/pircbotx/hooks/events/WhoisEvent.html#getRegisteredAs%28%29) for "Registered As" response (330) in WHOIS replies
-  1. [Issue #86](https://code.google.com/p/pircbotx/issues/detail?id=#86): Exceptions encountered during reconnect are dispatched with the ReconnectEvent instead of just logged to console
-  1. Fixed issue where noReconnect option in [PircBotX.shutdown()](http://site.pircbotx.googlecode.com/hg-history/1.8/apidocs/org/pircbotx/PircBotX.html#shutdown%28boolean%29) was mis-interpreted
-  1. Fixed issue where [DisconnectEvent](http://site.pircbotx.googlecode.com/hg-history/1.8/apidocs/org/pircbotx/hooks/events/DisconnectEvent.html) wasn't always dispatched
+  1. Issue #91: Fixed [Channel.getOwners()](http://thelq.github.io/pircbotx/1.8/apidocs/org/pircbotx/Channel.html#getOwners%28%29) to use the correct flag to determine if a user is an owner
+  1. Issue #92 and Issue #94: [User.isVerified()](http://thelq.github.io/pircbotx/1.8/apidocs/org/pircbotx/User.html#isVerified%28%29) tried to use wrong information to guess if the user is verified. Unfortunately the only way to get this information is to query the user with WHOIS. isVerified() is now a utility method that does this, with warnings that it is expensive
+  1. Issue #93: Added new method [PircBotX.getUsers()](http://thelq.github.io/pircbotx/1.8/apidocs/org/pircbotx/PircBotX.html#getUsers%28%29) to get all users the bot is aware of
+  1. Issue #88: New method [WhoisEvent.getRegisteredAs()](http://thelq.github.io/pircbotx/1.8/apidocs/org/pircbotx/hooks/events/WhoisEvent.html#getRegisteredAs%28%29) for "Registered As" response (330) in WHOIS replies
+  1. Issue #86: Exceptions encountered during reconnect are dispatched with the ReconnectEvent instead of just logged to console
+  1. Fixed issue where noReconnect option in [PircBotX.shutdown()](http://thelq.github.io/pircbotx/1.8/apidocs/org/pircbotx/PircBotX.html#shutdown%28boolean%29) was mis-interpreted
+  1. Fixed issue where [DisconnectEvent](http://thelq.github.io/pircbotx/1.8/apidocs/org/pircbotx/hooks/events/DisconnectEvent.html) wasn't always dispatched
   1. Fixed regression where JVM wouldn't exit after quitting a server because OutputThread was still running
-  1. [Issue #87](https://code.google.com/p/pircbotx/issues/detail?id=#87): New method sendMessage() in Channel and User classes (thanks the.md5encryption)
-  1. Max line length is now a configurable option with [PircBotX.setMaxLineLength()](http://site.pircbotx.googlecode.com/hg-history/1.8/apidocs/org/pircbotx/PircBotX.html#setMaxLineLength%28int%29). Useful if sendRawLineSplit sends messages that still get truncated
-  1. Made [PircBotX.sendRawLineSplit()](http://site.pircbotx.googlecode.com/hg-history/1.8/apidocs/org/pircbotx/PircBotX.html#sendRawLineSplit%28java.lang.String,%20java.lang.String%29) public instead of protected
+  1. Issue #87: New method sendMessage() in Channel and User classes (thanks the.md5encryption)
+  1. Max line length is now a configurable option with [PircBotX.setMaxLineLength()](http://thelq.github.io/pircbotx/1.8/apidocs/org/pircbotx/PircBotX.html#setMaxLineLength%28int%29). Useful if sendRawLineSplit sends messages that still get truncated
+  1. Made [PircBotX.sendRawLineSplit()](http://thelq.github.io/pircbotx/1.8/apidocs/org/pircbotx/PircBotX.html#sendRawLineSplit%28java.lang.String,%20java.lang.String%29) public instead of protected
   1. Fixed test that used InetAddress.getLoopbackAddress(), which is JDK7 only
-  1. [Issue #77](https://code.google.com/p/pircbotx/issues/detail?id=#77): Finally implemented a large batch of 004 and 005 server info parsing for the [ServerInfo](http://site.pircbotx.googlecode.com/hg-history/1.8/apidocs/org/pircbotx/ServerInfo.html) class. Note that its still a work in progress as there are other options and optimizations that would be nice to implement
-  1. [Issue #79](https://code.google.com/p/pircbotx/issues/detail?id=#79): On connect PircBotX now tries all the IP addresses in DNS, moving through the list if any IP address fails (Thanks jeffgemail and TTF!)
-  1. [Issue #78](https://code.google.com/p/pircbotx/issues/detail?id=#78) and [Issue #83](https://code.google.com/p/pircbotx/issues/detail?id=#83): New event [WhoisEvent](http://site.pircbotx.googlecode.com/hg-history/1.8/apidocs/org/pircbotx/hooks/events/WhoisEvent.html). Makes whois lookups much easier
-  1. Fixed [PircBotX.cycle()](http://site.pircbotx.googlecode.com/hg-history/1.8/apidocs/org/pircbotx/PircBotX.html#cycle%28org.pircbotx.Channel%29) so that the temporary Listener it creates doesn't prematurely self-destruct before it actually rejoin's the channel
-  1. [Issue #75](https://code.google.com/p/pircbotx/issues/detail?id=#75): Better support for reconnecting
-    * Reconnecting is now configurable with [PircBotX.setAutoReconnect()](http://site.pircbotx.googlecode.com/hg-history/1.8/apidocs/org/pircbotx/PircBotX.html#setAutoReconnect%28boolean%29)
-    * On Reconnect, re-joining all previous channels can be done automatically with [PircBotX.setAutoReconnectChannels()](http://site.pircbotx.googlecode.com/hg-history/1.8/apidocs/org/pircbotx/PircBotX.html#setAutoReconnectChannels%28boolean%29)
-    * A [ReconnectEvent](http://site.pircbotx.googlecode.com/hg-history/1.8/apidocs/org/pircbotx/hooks/events/ReconnectEvent.html) is dispatched when a reconnect is attempted. Includes any exception encountered so that a Listener has more information to attempt a more successful reconnect
+  1. Issue #77: Finally implemented a large batch of 004 and 005 server info parsing for the [ServerInfo](http://thelq.github.io/pircbotx/1.8/apidocs/org/pircbotx/ServerInfo.html) class. Note that its still a work in progress as there are other options and optimizations that would be nice to implement
+  1. Issue #79: On connect PircBotX now tries all the IP addresses in DNS, moving through the list if any IP address fails (Thanks jeffgemail and TTF!)
+  1. Issue #78 and Issue #83: New event [WhoisEvent](http://thelq.github.io/pircbotx/1.8/apidocs/org/pircbotx/hooks/events/WhoisEvent.html). Makes whois lookups much easier
+  1. Fixed [PircBotX.cycle()](http://thelq.github.io/pircbotx/1.8/apidocs/org/pircbotx/PircBotX.html#cycle%28org.pircbotx.Channel%29) so that the temporary Listener it creates doesn't prematurely self-destruct before it actually rejoin's the channel
+  1. Issue #75: Better support for reconnecting
+    * Reconnecting is now configurable with [PircBotX.setAutoReconnect()](http://thelq.github.io/pircbotx/1.8/apidocs/org/pircbotx/PircBotX.html#setAutoReconnect%28boolean%29)
+    * On Reconnect, re-joining all previous channels can be done automatically with [PircBotX.setAutoReconnectChannels()](http://thelq.github.io/pircbotx/1.8/apidocs/org/pircbotx/PircBotX.html#setAutoReconnectChannels%28boolean%29)
+    * A [ReconnectEvent](http://thelq.github.io/pircbotx/1.8/apidocs/org/pircbotx/hooks/events/ReconnectEvent.html) is dispatched when a reconnect is attempted. Includes any exception encountered so that a Listener has more information to attempt a more successful reconnect
   1. Javadoc updates
   1. Bumped all dependency and plugin versions in POM
 
@@ -351,21 +351,21 @@ Note that activity is going down simply because PircBotX has plateaued due to st
     * DccFileTransfer.getNumericalAddress() renamed to getAddress()
     * DccManager now actually tracks all open DccFileTransfer's and DccChat's
     * DccManager can now be fetched from PircBotX with getDccManager()
-  1. [Issue #71](https://code.google.com/p/pircbotx/issues/detail?id=#71): Several updates to the shutdown code
+  1. Issue #71: Several updates to the shutdown code
     * Condensed all shutdown code into a single method: shutdown(). Also moved things around so normal shutdown is more stable
     * Exception handling in Input and Output threads now makes more sense
     * Fix a potential race condition
-  1. [Issue #72](https://code.google.com/p/pircbotx/issues/detail?id=#72): Updated shutdown hook so that it can be removed (useShutdownHook()), can be checked if one is in use (hasShutdownHook), and now has a meaningful thread name to aid in debugging
-  1. [Issue #70](https://code.google.com/p/pircbotx/issues/detail?id=#70): UtilSSLSocketFactory now can wrap a provided SSLSocketFactory. Really only useful for disableDiffieHellman();
-  1. [Issue #66](https://code.google.com/p/pircbotx/issues/detail?id=#66): ListenerAdapter now no longer throws a ArrayIndexOutOfBoundsException when compiled with predecessors that add unexpected methods
-  1. [Issue #67](https://code.google.com/p/pircbotx/issues/detail?id=#67): Added null checks to all send methods and several others. Attempting to pass null to these methods will result in a IllegalArgumentException
-  1. [Issue #69](https://code.google.com/p/pircbotx/issues/detail?id=#69): Fixed spelling mistake in QuitEvent
+  1. Issue #72: Updated shutdown hook so that it can be removed (useShutdownHook()), can be checked if one is in use (hasShutdownHook), and now has a meaningful thread name to aid in debugging
+  1. Issue #70: UtilSSLSocketFactory now can wrap a provided SSLSocketFactory. Really only useful for disableDiffieHellman();
+  1. Issue #66: ListenerAdapter now no longer throws a ArrayIndexOutOfBoundsException when compiled with predecessors that add unexpected methods
+  1. Issue #67: Added null checks to all send methods and several others. Attempting to pass null to these methods will result in a IllegalArgumentException
+  1. Issue #69: Fixed spelling mistake in QuitEvent
   1. Input, Output, and ThreadedListenerManager threads now have meaningful names
   1. Changed default channel in PircBotXExample from #quackbot to #pircbotx
-  1. [Issue #52](https://code.google.com/p/pircbotx/issues/detail?id=#52): Added support for WEBIRC
-  1. [Issue #53](https://code.google.com/p/pircbotx/issues/detail?id=#53): When connecting check for significantly more codes to say the bot is actually connected for non-compliant servers that don't return a 004
-  1. [Issue #54](https://code.google.com/p/pircbotx/issues/detail?id=#54): Added support for auto splitting long messages. Use [PircBotX.setAutoSplitMessages()](http://site.pircbotx.googlecode.com/hg/apidocs/org/pircbotx/PircBotX.html#setAutoSplitMessage%28boolean%29)
-  1. [Issue #49](https://code.google.com/p/pircbotx/issues/detail?id=#49): Can now bind the created socket to a specific IP with [PircBotX.setInetAddress()](http://site.pircbotx.googlecode.com/hg/apidocs/org/pircbotx/PircBotX.html#setInetAddress%28java.net.InetAddress%29), useful for multi-homed servers
+  1. Issue #52: Added support for WEBIRC
+  1. Issue #53: When connecting check for significantly more codes to say the bot is actually connected for non-compliant servers that don't return a 004
+  1. Issue #54: Added support for auto splitting long messages. Use [PircBotX.setAutoSplitMessages()](http://thelq.github.io/pircbotx/1.7/apidocs/org/pircbotx/PircBotX.html#setAutoSplitMessage%28boolean%29)
+  1. Issue #49: Can now bind the created socket to a specific IP with [PircBotX.setInetAddress()](http://thelq.github.io/pircbotx/1.7/apidocs/org/pircbotx/PircBotX.html#setInetAddress%28java.net.InetAddress%29), useful for multi-homed servers
   1. Minor Javadoc fixes
   1. Bumped all maven plugins and dependencies to their newest versions
 
@@ -378,40 +378,40 @@ This release took longer than planned because due to some things going on recent
 
 NOTE: Some large but important changes were made in this release, so be sure to read the changelog in detail.
 
-  1. [Issue #34](https://code.google.com/p/pircbotx/issues/detail?id=#34): New class [UtilSSLSocketFactory](http://site.pircbotx.googlecode.com/hg-history/1.6/apidocs/org/pircbotx/UtilSSLSocketFactory.html) to replace [TrustingSSLSocketFactory](http://site.pircbotx.googlecode.com/hg-history/1.6/apidocs/org/pircbotx/TrustingSSLSocketFactory.html) (which is now Deprecated but will be kept). Provides options for trusting all certificates and disabling Diffie Hellman due to JDK [Bug #6521495](https://code.google.com/p/pircbotx/issues/detail?id=6521495).
-  1. [Issue #35](https://code.google.com/p/pircbotx/issues/detail?id=#35): ListenerManager wasn't passed correctly to bots in [MultiBotManager](http://site.pircbotx.googlecode.com/hg-history/1.6/apidocs/org/pircbotx/MultiBotManager.html), causing NullPointerExceptions (thanks to Vincent Behar for the patch)
-  1. Overhauled how Charset/Encoding is handled: Now it is stored as a Charset object instead of a String. The [PircBotX.setEncoding(String)](http://site.pircbotx.googlecode.com/hg-history/1.6/apidocs/org/pircbotx/PircBotX.html#setEncoding%28java.lang.String%29) method was kept but now there's [PircBotX.setEncoding(Charset)](http://site.pircbotx.googlecode.com/hg-history/1.6/apidocs/org/pircbotx/PircBotX.html#setEncoding%28java.nio.charset.Charset%29). [PircBotX.getEncoding()](http://site.pircbotx.googlecode.com/hg-history/1.6/apidocs/org/pircbotx/PircBotX.html#getEncoding%28%29) now returns a Charset object as well. setEncoding methods now do NOT allow null values and getEncoding methods never return null. The default JVM encoding is whats used if setEncoding is never called
-  1. The setEncoding methods were updated in [MultiBotManager](http://site.pircbotx.googlecode.com/hg-history/1.6/apidocs/org/pircbotx/MultiBotManager.html) to match the Bot setEncoding methods
-  1. [MultiBotManager.getBots()](http://site.pircbotx.googlecode.com/hg-history/1.6/apidocs/org/pircbotx/MultiBotManager.html#getBots%28%29) now returns an Unmodifiable set since adding bots there doesn't make any sense
-  1. [Issue #37](https://code.google.com/p/pircbotx/issues/detail?id=#37): New method [MultiBotManager.disconnectAll()](http://site.pircbotx.googlecode.com/hg-history/1.6/apidocs/org/pircbotx/MultiBotManager.html#disconnectAll%28%29) (thanks to Vincent Behar for the patch)
-  1. [Issue #38](https://code.google.com/p/pircbotx/issues/detail?id=#38): Now can have [MultiBotManager](http://site.pircbotx.googlecode.com/hg-history/1.6/apidocs/org/pircbotx/MultiBotManager.html) clone all the supported settings from a passed [PircBotX](http://site.pircbotx.googlecode.com/hg-history/1.6/apidocs/org/pircbotx/PircBotX.html) object. Could be useful in some situations.
-  1. [Issue #39](https://code.google.com/p/pircbotx/issues/detail?id=#39)  - Fixed a few issues and allowed some previously prevented ways of reconnecting
-    * [reconnect()](http://site.pircbotx.googlecode.com/hg-history/1.6/apidocs/org/pircbotx/PircBotX.html#reconnect%28%29) now actually works since values it was relying on are no longer reset when disconnecting from a server
+  1. Issue #34: New class [UtilSSLSocketFactory](http://thelq.github.io/pircbotx/1.6/apidocs/org/pircbotx/UtilSSLSocketFactory.html) to replace [TrustingSSLSocketFactory](http://thelq.github.io/pircbotx/1.6/apidocs/org/pircbotx/TrustingSSLSocketFactory.html) (which is now Deprecated but will be kept). Provides options for trusting all certificates and disabling Diffie Hellman due to [JDK bug #6521495](http://bugs.java.com/bugdatabase/view_bug.do?bug_id=6521495).
+  1. Issue #35: ListenerManager wasn't passed correctly to bots in [MultiBotManager](http://thelq.github.io/pircbotx/1.6/apidocs/org/pircbotx/MultiBotManager.html), causing NullPointerExceptions (thanks to Vincent Behar for the patch)
+  1. Overhauled how Charset/Encoding is handled: Now it is stored as a Charset object instead of a String. The [PircBotX.setEncoding(String)](http://thelq.github.io/pircbotx/1.6/apidocs/org/pircbotx/PircBotX.html#setEncoding%28java.lang.String%29) method was kept but now there's [PircBotX.setEncoding(Charset)](http://thelq.github.io/pircbotx/1.6/apidocs/org/pircbotx/PircBotX.html#setEncoding%28java.nio.charset.Charset%29). [PircBotX.getEncoding()](http://thelq.github.io/pircbotx/1.6/apidocs/org/pircbotx/PircBotX.html#getEncoding%28%29) now returns a Charset object as well. setEncoding methods now do NOT allow null values and getEncoding methods never return null. The default JVM encoding is whats used if setEncoding is never called
+  1. The setEncoding methods were updated in [MultiBotManager](http://thelq.github.io/pircbotx/1.6/apidocs/org/pircbotx/MultiBotManager.html) to match the Bot setEncoding methods
+  1. [MultiBotManager.getBots()](http://thelq.github.io/pircbotx/1.6/apidocs/org/pircbotx/MultiBotManager.html#getBots%28%29) now returns an Unmodifiable set since adding bots there doesn't make any sense
+  1. Issue #37: New method [MultiBotManager.disconnectAll()](http://thelq.github.io/pircbotx/1.6/apidocs/org/pircbotx/MultiBotManager.html#disconnectAll%28%29) (thanks to Vincent Behar for the patch)
+  1. Issue #38: Now can have [MultiBotManager](http://thelq.github.io/pircbotx/1.6/apidocs/org/pircbotx/MultiBotManager.html) clone all the supported settings from a passed [PircBotX](http://thelq.github.io/pircbotx/1.6/apidocs/org/pircbotx/PircBotX.html) object. Could be useful in some situations.
+  1. Issue #39  - Fixed a few issues and allowed some previously prevented ways of reconnecting
+    * [reconnect()](http://thelq.github.io/pircbotx/1.6/apidocs/org/pircbotx/PircBotX.html#reconnect%28%29) now actually works since values it was relying on are no longer reset when disconnecting from a server
     * The connect() methods can now be used instead of reconnect(). This for example allows a bot to have alternative servers and ports if the first one tried does not work.
-    * Don't reuse the same [OutputThread](http://site.pircbotx.googlecode.com/hg-history/1.6/apidocs/org/pircbotx/OutputThread.html) when reconnecting to a server which caused an IllegalThreadStateException
-    * [PircBotX.quitServer()](http://site.pircbotx.googlecode.com/hg-history/1.6/apidocs/org/pircbotx/PircBotX.html#quitServer%28%29) (and [PircBotX.disconnect()](http://site.pircbotx.googlecode.com/hg-history/1.6/apidocs/org/pircbotx/PircBotX.html#disconnect%28%29) which relies on it) throws a RuntimeException when trying to disconnect from an already disconnected server
-  1. New Listener [TemporaryListener](http://site.pircbotx.googlecode.com/hg-history/1.6/apidocs/index.html). Useful for situations where a Listener is needed only once
-  1. Attempting to send any line when the bot isn't connected to the server will throw an Exception immediately then instead of waiting for the [OutputThread](http://site.pircbotx.googlecode.com/hg-history/1.6/apidocs/org/pircbotx/OutputThread.html) to fail when processing the queue.
-  1. [Issue #31](https://code.google.com/p/pircbotx/issues/detail?id=#31): Events now have individual ID's which you can get with [Event.getId()](http://site.pircbotx.googlecode.com/hg-history/1.6/apidocs/org/pircbotx/hooks/Event.html#getId%28%29). The ID is tied to the Listener Manager in use by the bots, so bots that share the same Listener Manager share the same list of ID's. This is configurable with [listenerManager.setCurrentId()](http://site.pircbotx.googlecode.com/hg-history/1.6/apidocs/index.html).
-  1. [Issue #43](https://code.google.com/p/pircbotx/issues/detail?id=#43): Fixed Motd where it would give Arrays as strings instead of the actual Motd lines.
-  1. [Issue #44](https://code.google.com/p/pircbotx/issues/detail?id=#44): Updated [Colors](http://site.pircbotx.googlecode.com/hg-history/1.6/apidocs/org/pircbotx/Colors.html) class to use StringBuilder instead of StringBuffer and made the class final since its a static utility class (thanks to aleksei for the patch)
+    * Don't reuse the same [OutputThread](http://thelq.github.io/pircbotx/1.6/apidocs/org/pircbotx/OutputThread.html) when reconnecting to a server which caused an IllegalThreadStateException
+    * [PircBotX.quitServer()](http://thelq.github.io/pircbotx/1.6/apidocs/org/pircbotx/PircBotX.html#quitServer%28%29) (and [PircBotX.disconnect()](http://thelq.github.io/pircbotx/1.6/apidocs/org/pircbotx/PircBotX.html#disconnect%28%29) which relies on it) throws a RuntimeException when trying to disconnect from an already disconnected server
+  1. New Listener [TemporaryListener](http://thelq.github.io/pircbotx/1.6/apidocs/index.html). Useful for situations where a Listener is needed only once
+  1. Attempting to send any line when the bot isn't connected to the server will throw an Exception immediately then instead of waiting for the [OutputThread](http://thelq.github.io/pircbotx/1.6/apidocs/org/pircbotx/OutputThread.html) to fail when processing the queue.
+  1. Issue #31: Events now have individual ID's which you can get with [Event.getId()](http://thelq.github.io/pircbotx/1.6/apidocs/org/pircbotx/hooks/Event.html#getId%28%29). The ID is tied to the Listener Manager in use by the bots, so bots that share the same Listener Manager share the same list of ID's. This is configurable with [listenerManager.setCurrentId()](http://thelq.github.io/pircbotx/1.6/apidocs/index.html).
+  1. Issue #43: Fixed Motd where it would give Arrays as strings instead of the actual Motd lines.
+  1. Issue #44: Updated [Colors](http://thelq.github.io/pircbotx/1.6/apidocs/org/pircbotx/Colors.html) class to use StringBuilder instead of StringBuffer and made the class final since its a static utility class (thanks to aleksei for the patch)
   1. **Overhauled all DCC classes and methods** - Almost all of it was still the original PircBot code with the same inefficient and wrong ways of doing things. The public API is mostly the same but some methods behave differently
-    * **[Issue #25](https://code.google.com/p/pircbotx/issues/detail?id=#25): _Experimental_ support for DCC IPv6 added.**
+    * **Issue #25: _Experimental_ support for DCC IPv6 added.**
     * IP address handling in general was overhauled to use InetAddresses instead of longs and byte arrays
     * In all Dcc classes, changed all package-private and private modifiers to protected, bringing in line with the rest of the project
-    * New exception [DccExcception](http://site.pircbotx.googlecode.com/hg-history/1.6/apidocs/org/pircbotx/exception/DccException.html) for various error conditions in the Dcc classes
-    * [PircBotX.dccSendChatRequest()](http://site.pircbotx.googlecode.com/hg-history/1.6/apidocs/org/pircbotx/PircBotX.html#dccSendChatRequest%28org.pircbotx.User,%20int%29) actually throws any exceptions it encounters instead of silently failing
-    * [DccManager](http://site.pircbotx.googlecode.com/hg-history/1.6/apidocs/org/pircbotx/DccManager.html)
-      * The IP address utility methods (PircBotX.longToIp() and PircBotX.ipToLong()) were moved here then heavily changed to [DccManager.addressToInteger()](http://site.pircbotx.googlecode.com/hg-history/1.6/apidocs/org/pircbotx/DccManager.html#addressToInteger%28java.net.InetAddress%29) and [DccManager.integerToAddress()](http://site.pircbotx.googlecode.com/hg-history/1.6/apidocs/org/pircbotx/DccManager.html#integerToAddress%28java.lang.String%29). Both deal with Strings and InetAddresses directly instead of longs and byte arrays.
-      * Internally replaced inefficient Vector of pending [DccFileTransfer](http://site.pircbotx.googlecode.com/hg-history/1.6/apidocs/org/pircbotx/DccFileTransfer.html)s to an ArrayList
-      * Throws a  [DccExcception](http://site.pircbotx.googlecode.com/hg-history/1.6/apidocs/org/pircbotx/exception/DccException.html) when a user tries to resume sending or receiving a file that doesn't exist
-    * [DccChat](http://site.pircbotx.googlecode.com/hg-history/1.6/apidocs/org/pircbotx/DccChat.html)
-      * [accept()](http://site.pircbotx.googlecode.com/hg-history/1.6/apidocs/org/pircbotx/DccChat.html#accept%28%29) now throws an IOException if trying to accept a connection again instead of just failing silently
-    * [DccFileTransfer](http://site.pircbotx.googlecode.com/hg-history/1.6/apidocs/org/pircbotx/DccFileTransfer.html)
+    * New exception [DccExcception](http://thelq.github.io/pircbotx/1.6/apidocs/org/pircbotx/exception/DccException.html) for various error conditions in the Dcc classes
+    * [PircBotX.dccSendChatRequest()](http://thelq.github.io/pircbotx/1.6/apidocs/org/pircbotx/PircBotX.html#dccSendChatRequest%28org.pircbotx.User,%20int%29) actually throws any exceptions it encounters instead of silently failing
+    * [DccManager](http://thelq.github.io/pircbotx/1.6/apidocs/org/pircbotx/DccManager.html)
+      * The IP address utility methods (PircBotX.longToIp() and PircBotX.ipToLong()) were moved here then heavily changed to [DccManager.addressToInteger()](http://thelq.github.io/pircbotx/1.6/apidocs/org/pircbotx/DccManager.html#addressToInteger%28java.net.InetAddress%29) and [DccManager.integerToAddress()](http://thelq.github.io/pircbotx/1.6/apidocs/org/pircbotx/DccManager.html#integerToAddress%28java.lang.String%29). Both deal with Strings and InetAddresses directly instead of longs and byte arrays.
+      * Internally replaced inefficient Vector of pending [DccFileTransfer](http://thelq.github.io/pircbotx/1.6/apidocs/org/pircbotx/DccFileTransfer.html)s to an ArrayList
+      * Throws a  [DccExcception](http://thelq.github.io/pircbotx/1.6/apidocs/org/pircbotx/exception/DccException.html) when a user tries to resume sending or receiving a file that doesn't exist
+    * [DccChat](http://thelq.github.io/pircbotx/1.6/apidocs/org/pircbotx/DccChat.html)
+      * [accept()](http://thelq.github.io/pircbotx/1.6/apidocs/org/pircbotx/DccChat.html#accept%28%29) now throws an IOException if trying to accept a connection again instead of just failing silently
+    * [DccFileTransfer](http://thelq.github.io/pircbotx/1.6/apidocs/org/pircbotx/DccFileTransfer.html)
       * Sending and receiving files no longer create new threads and execute all of their code in them. This was done because since Listeners are now multi-threaded, there isn't any risk of blocking the whole bot by receiving or sending a large file
-      * [receive()](http://site.pircbotx.googlecode.com/hg-history/1.6/apidocs/org/pircbotx/DccFileTransfer.html#receive%28java.io.File,%20boolean%29) now throws a  [DccExcception](http://site.pircbotx.googlecode.com/hg-history/1.6/apidocs/org/pircbotx/exception/DccException.html) when trying to receive a file twice instead of silently failing
-      * The delay between sending packets now throws a  [DccExcception](http://site.pircbotx.googlecode.com/hg-history/1.6/apidocs/org/pircbotx/exception/DccException.html) (wrapping an InterruptedException) instead of just ignoring it as interrupting a thread doesn't occur without a (usually important) reason.
-      * If an exception is encountered when closing the file streams or sockets and there isn't already an exception, send it in the [FileTransferFinishedEvent](http://site.pircbotx.googlecode.com/hg-history/1.6/apidocs/index.html)
+      * [receive()](http://thelq.github.io/pircbotx/1.6/apidocs/org/pircbotx/DccFileTransfer.html#receive%28java.io.File,%20boolean%29) now throws a  [DccExcception](http://thelq.github.io/pircbotx/1.6/apidocs/org/pircbotx/exception/DccException.html) when trying to receive a file twice instead of silently failing
+      * The delay between sending packets now throws a  [DccExcception](http://thelq.github.io/pircbotx/1.6/apidocs/org/pircbotx/exception/DccException.html) (wrapping an InterruptedException) instead of just ignoring it as interrupting a thread doesn't occur without a (usually important) reason.
+      * If an exception is encountered when closing the file streams or sockets and there isn't already an exception, send it in the [FileTransferFinishedEvent](http://thelq.github.io/pircbotx/1.6/apidocs/index.html)
       * When sending a file the filename is trimmed for extra characters (eg newline, space, null, etc) just in case
   1. Various Javadoc updates and lots of new tests
 
@@ -420,7 +420,7 @@ NOTE: Some large but important changes were made in this release, so be sure to 
 
 The goals of this release is more bug fixing and any new features.
 
-  1. [Issue #30](https://code.google.com/p/pircbotx/issues/detail?id=#30): PrivateMessageEvent.respond() would send the message the user sent instead of the given response
+  1. Issue #30: PrivateMessageEvent.respond() would send the message the user sent instead of the given response
   1. Fixed issue where in situations where when a message was missing from a line the event's message would be heavily malformed instead of empty
   1. New method PartEvent.getReason() for getting the reason a user parted (empty if there is none)
   1. Internally moved creating the InputThread and OutputThread to a seperate factory method. This allows you to extend and update the threads without having to resort to strange reflection. This also allowed a half-working test to be 100% reliable
@@ -434,7 +434,7 @@ The goal of this release is any last minute bug fixing and minimal feature chang
 Note that due to a mistake the minor version number was accidentally bumped to 1.4 instead of 1.3-Final. Because once something is put in the Maven Central Repository it can never be taken out, were stuck with a version of 1.4
 
   1. Removed the "perHook" option from ThreadedListenerManager. It goes against the threading model of PircBotX (on hook that blocks will block all hooks that execute after it). If absolutely necessary the same result can be simulated by passing `Executors.newSingleThreadScheduledExecutor()` to ThreadedListenerManager
-  1. Fixed [Issue #29](https://code.google.com/p/pircbotx/issues/detail?id=#29) and other issues where password was sent incorrectly
+  1. Fixed Issue #29 and other issues where password was sent incorrectly
   1. Removed buggy and misleading Utils.isBlank() method. Simple enough logic that a dedicated utility method isn't needed
   1. Any received WHO reply updates all information regardless if its already been updated
   1. Fixed issue where removing the channel key mode without specifying the key caused an ArrayOutOfBoundsException
@@ -460,14 +460,14 @@ The goal of this release was more bug fixing, implementing feature requests, and
 
 **WARNING:** If you are directly upgrading from Beta1 to Beta2 the API has significantly changed. If your bot suddenly won't compile, try other ways to accomplish what your wanting to do (Eg opping with the Channel object instead of the User object) or consult the change log.
 
-  1. Fixed [Issue #5](https://code.google.com/p/pircbotx/issues/detail?id=#5) and [Issue #4](https://code.google.com/p/pircbotx/issues/detail?id=#4) where output thread wouldn't even start or throw an exception
+  1. Fixed Issue #5 and Issue #4 where output thread wouldn't even start or throw an exception
   1. Fixed potential issues where various commands or messages would create `Channel`s.
   1. Fixed issue where `User` and `Channel`'s hashcode and equals implementation would mess up storage in ManyToManyMap which is backed by HashMaps and HashSets
   1. Removed duplicate concept of "Removing" from ManyToManyMap as there is already Delete methods
   1. Fixed issues of memory leaks with better cleanup of User to Channel ManyToManyMap
   1. Cleaned up, updated, and better documented PircBotXExample. Now highlights important features in PircBotX. More to come
-  1. Fixed [Issue #3](https://code.google.com/p/pircbotx/issues/detail?id=#3) and others where Channels would be created from commands, messages, and other non-channel text.
-  1. Fixed [Issue #8](https://code.google.com/p/pircbotx/issues/detail?id=#8) where Channel creation handling was wrong again
+  1. Fixed Issue #3 and others where Channels would be created from commands, messages, and other non-channel text.
+  1. Fixed Issue #8 where Channel creation handling was wrong again
   1. **Finished renaming event.getSource() methods to getUser() to follow naming convention.** Only events that have a source and recipient still have a getSource() method
   1. **Finished renaming event.getTarget() methods to getChannel() to follow naming convention**.
   1. Changed InviteEvent to receive the string version of the user instead of a user object since the user might not be in one of our channels
@@ -475,25 +475,25 @@ The goal of this release was more bug fixing, implementing feature requests, and
   1. New method channelExists(String)
   1. Fixed issue where users wouldn't be associated with the channel they just joined
   1. Fixed issue where possible exceptions could be thrown from a user leaving the channel or server
-  1. Fixed [Issue #9](https://code.google.com/p/pircbotx/issues/detail?id=#9) where InviteEvent would provide very wrong information. Reported upstream as well
+  1. Fixed Issue #9 where InviteEvent would provide very wrong information. Reported upstream as well
   1. Cleaned and overhauled channel mode parsing and getting channel mode. Now channel mode is mostly guaranteed to be accurate.
   1. **Deprecated GenericListenerManager.** With various internal functionality depending on a threaded bot and the simpleness of the listener manager it should not be used anymore.
   1. Can now get ops and users in channel with getOps() and getVoices()
   1. Removed PircBotX.channelExists(Channel chan) since it has a very small usage scenario
-  1. Fixed [Issue #10](https://code.google.com/p/pircbotx/issues/detail?id=#10) where the person who set the voice or op would be labeled as the voice or op instead of the person that received it
+  1. Fixed Issue #10 where the person who set the voice or op would be labeled as the voice or op instead of the person that received it
   1. Fixed issue of disassociating the wrong user from the channel
   1. Added package level Javadocs to all packages
-  1. Added feature request in [Issue #14](https://code.google.com/p/pircbotx/issues/detail?id=#14) where you can authenticate to Nickserv without having to do it in a ConnectEvent listener
+  1. Added feature request in Issue #14 where you can authenticate to Nickserv without having to do it in a ConnectEvent listener
   1. Massively overhauled all Event object Javadocs. This includes removing all references to the "PircBot abstract class", updating example code, and fixing links.
   1. **Merged OpEvent and DeOpEvent, and VoiceEvent and DeVoice event into a single event: OpEvent and VoiceEvent.** To see if the mode was given or taken call isOp() or isVoice()
   1. Fixed broken NAMES command parsing
-  1. Added support for HalfOps, SuperOps, and Founders per feature request in [Issue #11](https://code.google.com/p/pircbotx/issues/detail?id=#11).
+  1. Added support for HalfOps, SuperOps, and Founders per feature request in Issue #11.
   1. **Removed send methods that took Event as the first parameter.** There was way too many assumptions going on there and most likely didn't work as expected as implemented
   1. New method PircBotX.sendCTCPCommand(Channel target, String command) to send a CTCP command to a channel
   1. **Renamed getSource() to getUser() in DCC classes to follow naming convention.**
   1. Renamed Utils.getSource() to getUser() to follow naming convention
   1. **New method respond() in _all_ event classes.** Allows one to respond very easily to all events. Documentation and Wiki page to follow.
-  1. Fixed [Issue #15](https://code.google.com/p/pircbotx/issues/detail?id=#15) and possibly other issues where no quit message or other message messed up processing and threw a StringIndexOutOfBoundsException
+  1. Fixed Issue #15 and possibly other issues where no quit message or other message messed up processing and threw a StringIndexOutOfBoundsException
   1. **New method getUserBot() to get the bots user object.** Simply a shortcut to the uglier `bot.getUser(bot.getNick())`
   1. Internally map names to user objects for faster lookup (old method simply looped over all the users and compared names)
   1. **Full support for alternative PircBotX subclasses in Event and Listener system.** There was some support for PircBotX subclasses but not much and it never really worked. Now however all events and listeners have generic parameters that can make them work with other bots
@@ -518,21 +518,20 @@ The goal of this release was more bug fixing, implementing feature requests, and
     1. The important custom ManyToManyMap that holds all user to channel mappings has moved from an anonymous field to a subclass in PircBotX called UserChannelMap. It has generics to allow subsituting subclassed User and Channel objects
     1. Channel and User's constructors now have protected instead of package-private access, allowing subclassing.
     1. To take advantage of this, override getUser() and getChannel() in the PircBotX class so that they create your custom User instead of the provided User.
-  1. Added new overload for setMode that takes vararg parameters of modes per feature request in [Issue #21](https://code.google.com/p/pircbotx/issues/detail?id=#21). This makes mode setting cleaner (and faster) than basic string concatenation.
-  1. Added new methods to set supported modes per feature requests in [Issue #21](https://code.google.com/p/pircbotx/issues/detail?id=#21) and [Issue #26](https://code.google.com/p/pircbotx/issues/detail?id=#26): setChannelLimit, removeChannelLimit(), setChannelKey(), removeChannelKey(), setInviteOnly(), removeInviteOnly(), setModerated(), removeModerated(), setNoExternalMessages(), removeNoExternalMessages(), setSecret(), removeSecret(), setTopicProtection(), removeTopicProtection(). See Javadoc for more information
+  1. Added new overload for setMode that takes vararg parameters of modes per feature request in Issue #21. This makes mode setting cleaner (and faster) than basic string concatenation.
+  1. Added new methods to set supported modes per feature requests in Issue #21 and Issue #26: setChannelLimit, removeChannelLimit(), setChannelKey(), removeChannelKey(), setInviteOnly(), removeInviteOnly(), setModerated(), removeModerated(), setNoExternalMessages(), removeNoExternalMessages(), setSecret(), removeSecret(), setTopicProtection(), removeTopicProtection(). See Javadoc for more information
   1. User.getChannels() returns a Set instead of a Collection just like most user and channel methods in PircBotX
-  1. Per [Issue #20](https://code.google.com/p/pircbotx/issues/detail?id=#20) a new object was created called UserSnapshot that shows a user's status in a moment of time. This is used by QuitEvent which returns a UserSnapshot instead of a plain User in getUser(). Before this all methods about channels a User has been in would be blank.
+  1. Per Issue #20 a new object was created called UserSnapshot that shows a user's status in a moment of time. This is used by QuitEvent which returns a UserSnapshot instead of a plain User in getUser(). Before this all methods about channels a User has been in would be blank.
   1. **ListenerAdapter updated to support Generic event interfaces.** This allows you to for example capture ALL user messages (channel message, channel action, channel notice, private message) in a single method. See Javadoc and the methods prefixed with onGeneric
   1. Generic event interfaces cleaned of old or unused interfaces, updated to support Generics like the rest of the event system, added new Generic event interfaces, updated again with the useful generic Event methods (getBot(), getTimestamp(), respond())
   1. ListenerAdapter will now through all caught exceptions instead of printing to the console in certain edge cases (wraps exceptions that are higher than Exception or that don't have a bot in a RuntimeException and throws that instead)
-  1. Updated InputThread.isConnected() to report the actual connected status instead of always true. Fixed ugly SocketExceptions that would be generated in certain edge cases in [Issue #24](https://code.google.com/p/pircbotx/issues/detail?id=#24)
-  1. Return correct responses in Channel.getHalfOps, getOwners, and getSuperOps that caused havoc in [Issue #23](https://code.google.com/p/pircbotx/issues/detail?id=#23)
-  1. **New method PircBotX.cycle()** per Feature Request in [Issue #22](https://code.google.com/p/pircbotx/issues/detail?id=#22). Parts and Joins the given channel, useful for obtaining auto-privileges in Channels. A version that takes a channel key is also provided.
+  1. Updated InputThread.isConnected() to report the actual connected status instead of always true. Fixed ugly SocketExceptions that would be generated in certain edge cases in Issue #24
+  1. Return correct responses in Channel.getHalfOps, getOwners, and getSuperOps that caused havoc in Issue #23
+  1. **New method PircBotX.cycle()** per Feature Request in Issue #22. Parts and Joins the given channel, useful for obtaining auto-privileges in Channels. A version that takes a channel key is also provided.
   1. Fixed ActionEvent's respond method to send a response to the User that sent the action if there is no channel instead of sending an invalid line to the server
   1. **Updated partChannel(), ban(), and unBan()'s method signatures to take Channel objects instead of String channels.**
   1. Moved project to the Sonatype and Maven Central repository. To accomplish this the project was moved in maven from the org group to the org.pircbotx group
   1. Added JMeter test class for load testing
-  1. Tagged [Revision 32480e767757](http://code.google.com/p/pircbotx/source/detail?r=32480e767757901af4d047f80aadb8a52a7c6c93&name=1.3-Beta-2) as version 1.3-Beta-2
 
 And lastly at no particular point in time (happened everywhere)
   1. **Tons of unit testing added.** One of the primary goals of this beta was to write more unit tests in order to ensure stability. While there are still large gaps, most of the main functionality has unit tests with more on the way.
@@ -565,7 +564,6 @@ And lastly at no particular point in time (happened everywhere)
   1. Renamed the last fields that were prefixed with `_`. Projects who have extended core PircBotX classes need to update their code to new variable names
   1. **Removed many old String based methods of sending messages, opping, voicing, etc since all require being in the channel. This is done simply to clean up the method list**
   1. Can now send messages to a user in a channel easily with a sendMessage(Channel,User,Message) method. Sends to specified channel in format "User: message"
-  1. Tagged revision [997fa0ac85e3](http://code.google.com/p/pircbotx/source/detail?r=997fa0ac85e34d6492e09af95391a2ca8b3c2322)
 
 ## 1.1 - 1.2 ##
 

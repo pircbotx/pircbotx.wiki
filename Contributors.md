@@ -5,7 +5,7 @@ PircBotX is closing in on version 2.1 but still has a long list of tasks before 
 
 
 ## Fix Reported bugs ##
-The number one priority is [fix reported bugs in the Issues tab](https://code.google.com/p/pircbotx/issues/list)
+The number one priority is [fix reported bugs in the Issues tab](http://github.com/TheLQ/pircbotx/issues)
 
 ## TODO List ##
 I maintain a [public PircBotX TODO list at Trello](https://trello.com/b/PXQkOUhO/pircbotx). This is lower priority but has ideas on the future of PircBotX. There is also some low hanging fruit I notice but don’t have time to fix at that moment.
@@ -20,10 +20,10 @@ I maintain a [public PircBotX TODO list at Trello](https://trello.com/b/PXQkOUhO
 
 ## Code Style Reports ##
 The PircBotX is run through multiple source code analyzers to find potential bugs and documentation issues. Reports are run after every build
-  * **Difficulty: easy to medium** [Findbugs Report](http://site.pircbotx.googlecode.com/hg/findbugs.html) – Analyzes source code with [FindBugs](http://findbugs.sourceforge.net/) for potential bugs. Most items are easy fixes, however some warnings should be ignored.
-  * **Difficulty: medium** [PMD CPD Report](http://site.pircbotx.googlecode.com/hg/cpd.html) – Analyzes source code with [PMD Copy/Paste Detector](http://pmd.sourceforge.net/pmd-4.3.0/cpd.html) for duplicate code.
-  * **Difficulty: easy** [PMD Report](http://site.pircbotx.googlecode.com/hg/pmd.html) – Analyzes source code with [PMD](http://pmd.sourceforge.net/) for source cleanliness and potential bugs
-  * **Difficulty: easy** [Checkstyle Report](http://site.pircbotx.googlecode.com/hg/checkstyle.html) – Analyzes source code with [Checkstyle](http://checkstyle.sourceforge.net/) for source code formatting, cleanliness, and Javadoc problems. There is a lot of documentation issues that would make the Javadoc look better and be more useful.
+  * **Difficulty: easy to medium** [Findbugs Report](http://thelq.github.io/pircbotx/latest/findbugs.html) – Analyzes source code with [FindBugs](http://findbugs.sourceforge.net/) for potential bugs. Most items are easy fixes, however some warnings should be ignored.
+  * **Difficulty: medium** [PMD CPD Report](http://thelq.github.io/pircbotx/latest/cpd.html) – Analyzes source code with [PMD Copy/Paste Detector](http://pmd.sourceforge.net/pmd-4.3.0/cpd.html) for duplicate code.
+  * **Difficulty: easy** [PMD Report](http://thelq.github.io/pircbotx/latest/pmd.html) – Analyzes source code with [PMD](http://pmd.sourceforge.net/) for source cleanliness and potential bugs
+  * **Difficulty: easy** [Checkstyle Report](http://thelq.github.io/pircbotx/latest/checkstyle.html) – Analyzes source code with [Checkstyle](http://checkstyle.sourceforge.net/) for source code formatting, cleanliness, and Javadoc problems. There is a lot of documentation issues that would make the Javadoc look better and be more useful.
 
 # Source code #
 ## Style Guidelines ##
@@ -39,8 +39,8 @@ Source code is run through the Netbeans formatter (although any IDE’s formatte
 
 ## Download Source ##
 Clone Mercurial repository:
-> hg clone https://code.google.com/p/pircbotx/
-or download a ZIP archive of the latest version by visiting the [Changes page](https://code.google.com/p/pircbotx/source/list) and clicking "Download ZIP".
+> git clone https://github.com/TheLQ/pircbotx.git
+or download a ZIP archive of the latest version by visiting the [main page](https://github.com/TheLQ/pircbotx) and clicking "Download ZIP".
 
 Occasionally there will be some large breaking changes that aren't stable enough for the `default`/master branch and therefore happens in the `dev` branch.
 

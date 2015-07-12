@@ -4,7 +4,7 @@ Welcome to the PircBotX wiki! Use the sidebar to navigate
 
 [Documentation](Documentation)
 
-[JavaDocs](http://thelq.github.io/pircbotx/latest/apidocs/index.html) ([snapshot](http://site.pircbotx.googlecode.com/hg/apidocs/index.html))
+[JavaDocs](http://thelq.github.io/pircbotx/latest/apidocs/) ([snapshot](http://thelq.github.io/pircbotx/snapshot/apidocs/))
 
 # Reference #
 
@@ -24,4 +24,4 @@ Welcome to the PircBotX wiki! Use the sidebar to navigate
 
 [GPL Restricted Code](GPLRestrictedCode)
 
-[Project Reports](http://thelq.github.io/pircbotx/latest/project-reports.html) ([snapshot](http://site.pircbotx.googlecode.com/hg/project-reports.html))
+[Project Reports](http://thelq.github.io/pircbotx/latest/project-reports.html) ([snapshot](http://thelq.github.io/pircbotx/snapshot/project-reports.html))

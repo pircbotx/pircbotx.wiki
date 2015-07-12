@@ -23,7 +23,7 @@ PircBot was forked due to its many issues and lack of maintenance
 # Major Changes #
 
   1. **[Better Event system](EventSystemExplained.md)** - PircBot's event system is a basic list of overridable methods with a couple of parameters. These parameters though only have some of the information you need and can't easily be passed to other methods. PircBotX on the other hand has a full Event-Listener system with event _objects_ instead. All the available information in a single place and can easily be passed around.
-  1. **New [Channel](http://site.pircbotx.googlecode.com/hg-history/2.0/apidocs/org/pircbotx/Channel.html) and [User](http://site.pircbotx.googlecode.com/hg-history/2.0/apidocs/org/pircbotx/User.html) objects** - Features, advantages, and usages of these objects include
+  1. **New [Channel](http://thelq.github.io/pircbotx/latest/apidocs/org/pircbotx/Channel.html) and [User](http://thelq.github.io/pircbotx/latest/apidocs/org/pircbotx/User.html) objects** - Features, advantages, and usages of these objects include
     * More Powerful User Class - Information such as hostmask, login, channels the user is in, channels the user is an operator in, even the number of hops to the user + much more is all available. Check the javadoc for more information
     * New Powerful Channel Class - You can now easily (and cheaply) get access to information such as the channel topic, who set the topic, mode, current users and their status in the channel, and more without having to awkwardly send the command and have a listener to handle response. All of this information is available with a simple method call without a round trip to the server
     * User-per-server instead of User-per-channel - In PircBot a new separate user was created for every user in every channel, regardless if they are in multiple channels. In PircBotX each user only gets created once.
@@ -38,13 +38,13 @@ PircBot was forked due to its many issues and lack of maintenance
 
 These are all issues in the original PircBot code that have been fixed in PircBotX
 
-  1. **Missing Hostmasks causes malformed events** - This bug caused [Issue #9](https://code.google.com/p/pircbotx/issues/detail?id=#9) and is in the upstream code. Its mostly found in user mode changes and channel lists. As of March 1st, 2012 the [bug report](http://www.deaded.com/forum/viewtopic.php?showtopic=1628) on PircBot's forums hasn't received any response in 14 months.
+  1. **Missing Hostmasks causes malformed events** - This bug caused Issue #9 and is in the upstream code. Its mostly found in user mode changes and channel lists. As of March 1st, 2012 the [bug report](http://www.deaded.com/forum/viewtopic.php?showtopic=1628) on PircBot's forums hasn't received any response in 14 months.
   1. **Exception Swallowing** - PircBot swallowed (didn't throw or log, just did catch(Exception e){} ) exceptions in many methods making debugging very difficult since you have no idea why your code suddenly failed. This anti-pattern and bad practice has been removed from PircBotX. To ease the pain of unchecked exceptions, Listeners can throw any encountered Exception which can then be handled at the ListenerManager level
 
 # Better Managed Project #
 
   1. **New package namespace** - Because PircBotX is a significant change from PircBot, the package namespace was changed from `org.jibble.pircbot` to `org.pircbotx`.
   1. **Set/Remove events condensed** - Events like DeOpEvent and OpEvent have been compacted into just OpEvent. Use isOp() or the applicable method to check for setting or removing of modes
-  1. **[Public Source Code Repository](http://code.google.com/p/pircbotx/source/list)** - PircBot didn't provide any public source code repository which made it difficult to suggest patches, track updates, and use the latest development version. PircBotX on the other hand hosts all code in this public Google Code project. See [this help page](http://code.google.com/p/pircbotx/source/checkout) for more information
-  1. **[Public Issue Tracker](http://code.google.com/p/pircbotx/issues/list)** - Find a problem? Instead of emailing the developer, notifying on a forum with miscellaneous discussion and support requests, or just fixing it in your own copy, report it in the Issue Tracker.
+  1. **[Public Source Code Repository](https://github.com/TheLQ/pircbotx/issues)** - PircBot didn't provide any public source code repository which made it difficult to suggest patches, track updates, and use the latest development version. PircBotX on the other hand hosts all code in this public github/bitbucket repositories.
+  1. **[Public Issue Tracker](https://github.com/TheLQ/pircbotx/issues)** - Find a problem? Instead of emailing the developer, notifying on a forum with miscellaneous discussion and support requests, or just fixing it in your own copy, report it in the Issue Tracker.
   1. **[Public Mailing List](http://groups.google.com/group/pircbotx)** - PircBotX provides a public mailing list for discussion, announcements, support, and anything else you want to talk about. **Note: Please do not email a developer directly, use the mailing list**

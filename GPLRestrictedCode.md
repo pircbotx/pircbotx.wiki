@@ -1,4 +1,4 @@
-This is an attempt to figure out what is still under the GPL from PircBot for potential rewrite. See [Issue #63](https://code.google.com/p/pircbotx/issues/detail?id=#63)
+This is an attempt to figure out what is still under the GPL from PircBot for potential rewrite. See Issue #63
 
 Updated for PircBotX 2.0.1
 
