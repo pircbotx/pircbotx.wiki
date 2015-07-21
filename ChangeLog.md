@@ -2,7 +2,7 @@ Information about new features and bugfixes in each PircBotX release
 
 ## 2.1 - In Development ##
 
-Want to upgrade early? Head over to [DevVersion] for information on how.
+Want to upgrade early? Head over to [DevVersion](DevVersion.md) for information on how.
 
 Note until release this section might be out of date. [For the most recent changes see the repository commit log](https://github.com/TheLQ/pircbotx/commits/master)
 
