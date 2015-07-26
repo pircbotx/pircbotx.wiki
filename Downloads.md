@@ -18,7 +18,7 @@ See Logging section below
 
 # JARs #
 
-[Download PircBotX 2.0.1 JAR](http://repo1.maven.org/maven2/org/pircbotx/pircbotx/2.0.1/pircbotx-2.0.1.jar)
+[Download PircBotX 2.0.1 JAR](http://search.maven.org/remotecontent?filepath=org/pircbotx/pircbotx/2.0.1/pircbotx-2.0.1.jar)
 
 PircBotX depends on the following libraries. You need to download the latest version from their site:
   * [Apache Commons Lang 3](https://commons.apache.org/proper/commons-lang/)
