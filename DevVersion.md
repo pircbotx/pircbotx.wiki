@@ -2,7 +2,7 @@
 
 Bug fixes and features are being constantly added to PircBotX. The snapshot version allows you test the new changes and make PircBotX better.
 
-**Note:** As this is a development version, the API is subject to change. Its **not** recommended to use this version in a production environment.
+**Note:** As this is a development version, the API is subject to change. Backwards compatibility will be maintained if possible.
 
 # Development Javadocs #
 
