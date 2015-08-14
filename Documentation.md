@@ -1,4 +1,4 @@
-If you are migrating from PircBot, its important to read [DifferencesFromPircBot](../DifferencesFromPircBot) as well
+If you are migrating from PircBot, its important to read [DifferencesFromPircBot](https://github.com/TheLQ/pircbotx/wiki/DifferencesFromPircBot) as well
 
 
 
