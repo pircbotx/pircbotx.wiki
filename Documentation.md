@@ -14,7 +14,6 @@ Configuration<PircBotX> config = new Configuration.Builder()
     .setName("MyExampleBot") //Nick of the bot. CHANGE IN YOUR CODE
     .setLogin("PircBotXUser") //Login part of hostmask, eg name:login@host
     .setAutoNickChange(true) //Automatically change nick when the current one is in use
-    .addServer("irc.freenode.net") //The server were connecting to
     .addAutoJoinChannel("#pircbotx") //Join #pircbotx channel on connect
     .buildConfiguration(); //Create an immutable configuration from this builder
 
