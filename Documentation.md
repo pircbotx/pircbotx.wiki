@@ -75,14 +75,14 @@ For convenience in non-standard situations, PircBotX provides [UtilSSLSocketFact
 To accept any certificate,
 ```
 configBuilder.addServer("irc.freenode.net", 7000)
-    .setSocketFactory(new UtilSSLSocketFactory().disableDiffieHellman())
+    .setSocketFactory(new UtilSSLSocketFactory().trustAllCertificates())
     //Other options...
 ```
 
-To disable Difie Hellman key exchange due to [JDK bug #6521495](http://bugs.java.com/bugdatabase/view_bug.do?bug_id=6521495) which can't accept prime sizes above 1024 bits (see Issue #34),
+To disable Diffie Hellman key exchange due to [JDK bug #6521495](http://bugs.java.com/bugdatabase/view_bug.do?bug_id=6521495) which can't accept prime sizes above 1024 bits (see Issue [#34](https://github.com/TheLQ/pircbotx/issues/34)),
 ```
 configBuilder.addServer("irc.freenode.net", 7000)
-    .setSocketFactory(new UtilSSLSocketFactory().trustAllCertificates())
+    .setSocketFactory(new UtilSSLSocketFactory().disableDiffieHellman())
     //Other options...
 ```
 
