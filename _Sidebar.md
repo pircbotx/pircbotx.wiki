@@ -1,5 +1,3 @@
-Welcome to the PircBotX wiki! Use the sidebar to navigate
-
 # PircBotX Help #
 
 [Documentation](Documentation)
