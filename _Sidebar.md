@@ -4,19 +4,21 @@
 
 [JavaDocs](http://thelq.github.io/pircbotx/latest/apidocs/) ([snapshot](http://thelq.github.io/pircbotx/snapshot/apidocs/))
 
-# Reference #
-
-[Downloads](Downloads)
+[Migration Guide to 2.0](MigrationGuide2)
 
 [Major differences from PircBot](DifferencesFromPircBot)
 
+**[Getting Support](Support)**
+
+# Releases and Snapshot #
+
+[Downloads](Downloads)
+
 [ChangeLog](ChangeLog)
 
-[Development Version](DevVersion)
+[Get Development / Snapshot Version](DevVersion)
 
-[Migration Guide to 2.0](MigrationGuide2)
-
-**[Getting Support](Support)**
+# More #
 
 [Contributors](Contributors.md)
 
