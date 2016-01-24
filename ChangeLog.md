@@ -6,9 +6,11 @@ Want to upgrade early? Head over to [DevVersion](DevVersion) for information on 
 
 Note until release this section might be out of date. [For the most recent changes see the repository commit log](https://github.com/TheLQ/pircbotx/commits/master)
 
+TODO
+
 ## 2.1 - January 24, 2016 ##
 
-Many new features, API cleanup, and bugfixes
+Many new features, API cleanup, and bugfixes. Includes better support for Twitch.tv
 
   1. **FEATURE Issue #148: Split User class into User and UserHostmask classes**
     1. UserHostmask represents any potential hostmask or source of an event which replaces the many instances of Strings representing hostmasks
@@ -46,6 +48,7 @@ Many new features, API cleanup, and bugfixes
     1. WhoisEvent.isExists() to handle users that do not exist
     1. Issue #155: ActionEvent, MessageEvent, and NoticeEvent .respondChannel() and .respondPrivateMessage()
     1. Protected callback method MultiBotManager.executeBot()
+    1. Issue #280: New utility method MultiBotManager.stop(quitMessage)
     1. Send/RecieveFileTransfer.getFileSize()
     1. ConfigurationBuilder.replaceCoreHooksListener() to easily replace the built in CoreHooks implementation
     1. Issue #214: WhoisEvent.getAwayMessage()
@@ -67,10 +70,11 @@ Many new features, API cleanup, and bugfixes
     1. Issue #155: GenericMessageEvent.respondWith(fullLine) which is implemented by ActionEvent, MessageEvent, NoticeEvent, and PrivateMessageEvent
     1. Internal method PircBotX.processNextLine() to help with testing
     1. Issue #260: UserHostmask.getIdent() as an alias to getLogin()
-    1. Configuration.setOnJoinWhoEnabled() for servers that don't support the WHO command (twitch.tv)
+    1. Issue #248: Configuration.setOnJoinWhoEnabled() for servers that don't support the WHO command (twitch.tv)
     1. Deprecated GenericSnapshotEvent.getDaoSnapshot() in favor of .getUserChannelDaoSnapshot(). This affects DisconnectEvent, PartEvent, and QuitEvent.
     1. Deprecated SetChannelBanEvent.getHostmask() in favor of clearer .getBanHostmask()
     1. BUGFIX Issue #273, #268: Configuration.setDccPublicAddress() to manually set the advertised DCC address
+    1. Issue #261: All getBot() methods in all classes return <B extends PircBotX> allowing the easier `someObj.<MyCustomBot>getBot()` casting syntax
   1. FEATURE: The following new Events and Classes were added:
     1. OutputEvent: Dispatched for every line sent to the server
     1. Issue #178 BanListEvent: List of banned users from "MODE #channel b"
@@ -79,7 +83,7 @@ Many new features, API cleanup, and bugfixes
     1. GenericChannelModeRecipientEvent: Generic interface for Channel Op, Voice, Half Op, Super Op, and Owner Events
     1. GenericChannelUserOutput: Interface for action(String), message(String), and notice(String) for OutputUser and OutputChannel (thanks to amshaegar for the patch)
     1. SequentialListenerManager: New experimental listener manager that provides all 3 types of running listeners (sequentially in the bot thread, sequentially in its own thread, or in a threadpool) under one consistent interface
-  1. FEATURE: Configuration.userLevelPrefuixes *********TODO&*&***********
+  1. FEATURE: New configuration option configBuilder.setUserLevelPrefixes()
   1. FEATURE Issue #230: Due to some servers not supporting WHO (twitch.tv) NAMES support was re-added to PircBotX
   1. FEATURE: User.registeredAs and User.isVerified now support 307 and 330 with no name responses in WHOIS
   1. FEATURE: Javadocs have been added for significantly more methods
@@ -87,7 +91,7 @@ Many new features, API cleanup, and bugfixes
   1. FEATURE: Added PircBotX.getBotId() and connection string to slf4j MDC
   1. FEATURE: PircBotX implements Closable for special situations where the bot needs to be shut down immedately instead of gracefully with bot.send().quitServer()
   1. FEATURE Issue #225: Line autoSplit now will attempt to split at closest space
-  1. FEATURE Pull Request #241: Added support for IRCv3 message tags ******TODO: Request CAP feature automatically in configuration?****** (thanks keving91)
+  1. FEATURE Pull Request #241: Added support for IRCv3 message tags (thanks keving91)
   1. FEATURE Pull Request #272: Added OSGi metadata (thanks mbooth101)
   1. FEATURE (internal): New test class PircTestRunner to fully test dispatched events
   1. IMPROVEMENT Issue #206: IPv6 DCC will now send full IPv6 addresses instead of a converted BigInteger. At least one other client sends the full IPv6 address and it makes significantly more sense
@@ -142,6 +146,7 @@ Many new features, API cleanup, and bugfixes
   1. BUGFIX Issue #257: Log if ServerInfo fails to parse ISUPPORT lines instead of throwing an Exception
   1. BUGFIX Issue #269: Fixed nick auto change running after connect
   1. BUGFIX Issue #268: Do not try to connect to an IPv6 client with an IPv4 address or vise-versa
+  1. BUGFIX Issue #280: Send quits immediately instead of using message delay
 
 ## 2.0.1 - December 3rd, 2013 ##
 

@@ -4,13 +4,13 @@
 
 Using Maven is recommended as PircBotX and its dependencies will be downloaded automatically.
 
-Add the following to the `<dependencies>` section in your pom.xml. [Click here for Ivy, Gradle, and other configs](http://search.maven.org/#artifactdetails|org.pircbotx|pircbotx|2.0.1|jar).
+Add the following to the `<dependencies>` section in your pom.xml. [Click here for Ivy, Gradle, and other configs](http://search.maven.org/#artifactdetails|org.pircbotx|pircbotx|2.1|jar).
 
 ```
 <dependency>
         <groupId>org.pircbotx</groupId>
         <artifactId>pircbotx</artifactId>
-        <version>2.0.1</version>
+        <version>2.1</version>
 </dependency>
 ```
 
@@ -18,7 +18,7 @@ See Logging section below
 
 # JARs #
 
-[Download PircBotX 2.0.1 JAR](http://search.maven.org/remotecontent?filepath=org/pircbotx/pircbotx/2.0.1/pircbotx-2.0.1.jar)
+[Download PircBotX 2.1 JAR](http://search.maven.org/remotecontent?filepath=org/pircbotx/pircbotx/2.1/pircbotx-2.1.jar)
 
 PircBotX depends on the following libraries. You need to download the latest version from their site:
   * [Apache Commons Lang 3](https://commons.apache.org/proper/commons-lang/)
