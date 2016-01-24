@@ -74,7 +74,7 @@ Many new features, API cleanup, and bugfixes. Includes better support for Twitch
     1. Deprecated GenericSnapshotEvent.getDaoSnapshot() in favor of .getUserChannelDaoSnapshot(). This affects DisconnectEvent, PartEvent, and QuitEvent.
     1. Deprecated SetChannelBanEvent.getHostmask() in favor of clearer .getBanHostmask()
     1. BUGFIX Issue #273, #268: Configuration.setDccPublicAddress() to manually set the advertised DCC address
-    1. Issue #261: All getBot() methods in all classes return <B extends PircBotX> allowing the easier `someObj.<MyCustomBot>getBot()` casting syntax
+    1. Issue #261: All getBot() methods in all classes return `<B extends PircBotX>` allowing the easier `someObj.<MyCustomBot>getBot()` casting syntax
   1. FEATURE: The following new Events and Classes were added:
     1. OutputEvent: Dispatched for every line sent to the server
     1. Issue #178 BanListEvent: List of banned users from "MODE #channel b"
