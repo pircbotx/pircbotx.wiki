@@ -1,12 +1,14 @@
 Information about new features and bugfixes in each PircBotX release
 
-## 2.1 - In Development ##
+## 2.2 - In Development ##
 
 Want to upgrade early? Head over to [DevVersion](DevVersion) for information on how.
 
 Note until release this section might be out of date. [For the most recent changes see the repository commit log](https://github.com/TheLQ/pircbotx/commits/master)
 
-The long awaited 2.1 release is almost here. Contains a ton of new features and bugfixes to finally make the 2.X release stable.
+## 2.1 - January 24, 2016 ##
+
+Many new features, API cleanup, and bugfixes
 
   1. **FEATURE Issue #148: Split User class into User and UserHostmask classes**
     1. UserHostmask represents any potential hostmask or source of an event which replaces the many instances of Strings representing hostmasks
