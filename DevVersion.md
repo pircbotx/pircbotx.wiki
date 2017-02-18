@@ -19,7 +19,7 @@ You will need to change your POM to use the Sonatype snapshot repository and the
 	<dependency>
 		<groupId>org.pircbotx</groupId>
 		<artifactId>pircbotx</artifactId>
-		<version>2.1-SNAPSHOT</version>
+		<version>2.2-SNAPSHOT</version>
 	</dependency>
 </dependencies>
 	
