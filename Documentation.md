@@ -234,13 +234,13 @@ DCC works by having users directly connect to each other. That means that for us
 
 IPv4 NAT makes this process more complex (IPv6 users can skip this section). If your bot is running behind a NAT (which most home networks are) then it has a "private" IP address, an address that nobody else can connect to. PircBotX needs your public IP address. Unfortunately PircBotX cannot do this itself, you must provide the address and set it using [setDccInetAddress() in Configuration](http://thelq.github.io/pircbotx/latest/apidocs/org/pircbotx/Configuration.Builder.html#setDccLocalAddress(java.net.InetAddress)). Note that if the server your bot is running from already has a public IP address, this step is not necessary.
 
-Next you need to decide which ports to use. By default PircBotX picks a random free port. If you only wish to use a set amount of ports, put them in the[DCC ports list in Configuration](http://thelq.github.io/pircbotx/latest/apidocs/org/pircbotx/Configuration.Builder.html#setDccPorts%28java.util.List%29). Unless your server has no firewall and is publicly accessible on all ports (not recommended for security reasons), you will need to set a specific range of ports so you can configure your router if your behind a NAT and firewall. See below.
+Next you need to decide which ports to use. By default PircBotX picks a random free port. If you only wish to use a set amount of ports, put them in the[DCC ports list in Configuration](http://thelq.github.io/pircbotx/latest/apidocs/org/pircbotx/Configuration.Builder.html#setDccPorts%28java.util.List%29). Unless your server has no firewall and is publicly accessible on all ports (not recommended for security reasons), you will need to set a specific range of ports so you can configure your router if you are behind a NAT and firewall. See below.
 
-Lastly, you need to configure your firewall to allow connections from those ports and, if your behind a NAT, setup port forwarding in your router. Consult the manual or Google if you do not know how to do this
+Lastly, you need to configure your firewall to allow connections from those ports and, if you are behind a NAT, setup port forwarding in your router. Consult the manual or Google if you do not know how to do this.
 
 ## DCC Chat ##
 
-DCC Chat can be thought of as a raw private message without any interference from the IRC server. Its raw simply because no processing is done on the line in PircBotX; once a line is received it is directly handed to whatever is requesting it.
+DCC Chat can be thought of as a raw private message without any interference from the IRC server. It's raw simply because no processing is done on the line in PircBotX; once a line is received it is directly handed to whatever is requesting it.
 
 DCC Chat can be useful in situations where private messaging just won't work due to various reasons. For example, one use is to create a cross server "party line", where people DCC into the bot and can have their own "channel", regardless of which server they are on. It can also be used to pass large amounts of text that would be considered spam or be truncated by standard IRC servers.
 
