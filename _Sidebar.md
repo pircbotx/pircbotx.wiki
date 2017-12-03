@@ -2,7 +2,7 @@
 
 [Documentation](Documentation)
 
-[JavaDocs](http://thelq.github.io/pircbotx/latest/apidocs/) ([snapshot](http://thelq.github.io/pircbotx/snapshot/apidocs/))
+[JavaDocs](http://pircbotx.github.io/pircbotx/latest/apidocs/) ([snapshot](http://pircbotx.github.io/pircbotx/snapshot/apidocs/))
 
 [Migration Guide to 2.0](MigrationGuide2)
 
@@ -24,4 +24,4 @@
 
 [GPL Restricted Code](GPLRestrictedCode)
 
-[Project Reports](http://thelq.github.io/pircbotx/latest/project-reports.html) ([snapshot](http://thelq.github.io/pircbotx/snapshot/project-reports.html))
+[Project Reports](http://pircbotx.github.io/pircbotx/latest/project-reports.html) ([snapshot](http://pircbotx.github.io/pircbotx/snapshot/project-reports.html))
