@@ -20,7 +20,7 @@
 
 # More #
 
-[Contributors](Contributors.md)
+[Contributors](Contributors)
 
 [GPL Restricted Code](GPLRestrictedCode)
 
