@@ -166,6 +166,26 @@ manager.addBot(templateConfig.buildForServer("irc.mibbit.net"));
 manager.start();
 ```
 
+##Stopping PircBotX##
+
+If your want to stop a single PircBotX instance gracefully:
+```
+bot.stopBotReconnect();
+bot.sendIRC().quitServer("your /quit message")
+```
+
+Forcing a bot to stop (Do not send a QUIT message):
+```
+bot.stopBotReconnect();
+bot.close();
+```
+
+Stopping a MultiBotManager instance:
+```
+multiBotManager.close("goodbye);
+```
+
+
 
 # Listener/Event System #
 
