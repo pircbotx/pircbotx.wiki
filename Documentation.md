@@ -166,7 +166,7 @@ manager.addBot(templateConfig.buildForServer("irc.mibbit.net"));
 manager.start();
 ```
 
-##Stopping PircBotX##
+## Stopping PircBotX ##
 
 If your want to stop a single PircBotX instance gracefully:
 ```
