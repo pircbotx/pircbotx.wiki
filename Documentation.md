@@ -20,7 +20,7 @@ Configuration<PircBotX> config = new Configuration.Builder()
 PircBotX myBot = new PircBotX(config);
 ```
 
-For a full list of options, see the [Configuration.Builder Javadoc](http://thelq.github.io/pircbotx/latest/apidocs/org/pircbotx/Configuration.Builder.html)
+For a full list of options, see the [Configuration.Builder Javadoc](http://pircbotx.github.io/pircbotx/latest/apidocs/org/pircbotx/Configuration.Builder.html)
 
 ### Templates ###
 
@@ -70,7 +70,7 @@ configBuilder.addServer("irc.freenode.net", 7000)
     //Other options...
 ```
 
-For convenience in non-standard situations, PircBotX provides [UtilSSLSocketFactory](http://thelq.github.io/pircbotx/latest/apidocs/org/pircbotx/UtilSSLSocketFactory.html)
+For convenience in non-standard situations, PircBotX provides [UtilSSLSocketFactory](http://pircbotx.github.io/pircbotx/latest/apidocs/org/pircbotx/UtilSSLSocketFactory.html)
 
 To accept any certificate,
 ```
