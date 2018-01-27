@@ -6,7 +6,7 @@ If you are migrating from PircBot, its important to read [DifferencesFromPircBot
 
 ## Configuration Basics ##
 
-PircBotX 2.0 introduced the powerful immutable Configuration class. To create these, use [Configuration.Builder](http://thelq.github.io/pircbotx/latest/apidocs/org/pircbotx/Configuration.Builder.html).
+PircBotX 2.0 introduced the powerful immutable Configuration class. To create these, use [Configuration.Builder](http://pircbotx.github.io/pircbotx/latest/apidocs/org/pircbotx/Configuration.Builder.html).
 
 For example, to connect to the Freenode IRC network, changing the nick when its already in use and automatically joining the #pircbotx channel
 ```
@@ -151,7 +151,7 @@ Your bot should connect to the IRC server and join the configured channels. Cong
 
 Connecting to a single server is straightforward. Connecting to multiple servers is slightly more complex due to threading.
 
-To make the process simple, PircBotX provides [MultiBotManager](http://thelq.github.io/pircbotx/latest/apidocs/org/pircbotx/MultiBotManager.html). It neatly handles creating, starting, managing, and stopping any number of bots.
+To make the process simple, PircBotX provides [MultiBotManager](http://pircbotx.github.io/pircbotx/latest/apidocs/org/pircbotx/MultiBotManager.html). It neatly handles creating, starting, managing, and stopping any number of bots.
 
 Expanding on the Configuration Templates code above, this will start 2 bots on Freenode and Mibbit
 ```
@@ -195,16 +195,16 @@ PircBotX has an extensive and flexible Event and Listener system with over 50 di
 
 ## Basics ##
 
-Various [Events](http://thelq.github.io/pircbotx/latest/apidocs/org/pircbotx/hooks/Event.html) are dispatched to [Listeners](http://thelq.github.io/pircbotx/latest/apidocs/org/pircbotx/hooks/Listener.html) by the [ListenerManager](http://thelq.github.io/pircbotx/latest/apidocs/org/pircbotx/hooks/managers/ListenerManager.html).
+Various [Events](http://pircbotx.github.io/pircbotx/latest/apidocs/org/pircbotx/hooks/Event.html) are dispatched to [Listeners](http://pircbotx.github.io/pircbotx/latest/apidocs/org/pircbotx/hooks/Listener.html) by the [ListenerManager](http://pircbotx.github.io/pircbotx/latest/apidocs/org/pircbotx/hooks/managers/ListenerManager.html).
   * Every line from the server is parsed by PircBotX and generates an event that contains what the line said. Sometimes multiple events are dispatched, e.g. `MODE +o user` generates an OpEvent and a ModeEvent
   * There are also generic events which are interfaces for multiple Events, e.g. GenericMessageEvent which ActionEvent, MessageEvent, NoticeEvent, and PrivateMessageEvent implement
-  * Since the Listener interface only has one method for the abstract Event class, there is the easy utility class [ListenerAdapter](http://thelq.github.io/pircbotx/latest/apidocs/org/pircbotx/hooks/ListenerAdapter.html) which provides individual overridable methods for each event.
-  * The default ListenerManager is [ThreadedListenerManager](http://thelq.github.io/pircbotx/latest/apidocs/org/pircbotx/hooks/managers/ThreadedListenerManager.html)
+  * Since the Listener interface only has one method for the abstract Event class, there is the easy utility class [ListenerAdapter](http://pircbotx.github.io/pircbotx/latest/apidocs/org/pircbotx/hooks/ListenerAdapter.html) which provides individual overridable methods for each event.
+  * The default ListenerManager is [ThreadedListenerManager](http://pircbotx.github.io/pircbotx/latest/apidocs/org/pircbotx/hooks/managers/ThreadedListenerManager.html)
   * Because events are executed co-currently, in certain cases you might have to add synchronization code to prevent thread races. If you are unfamiliar with Java Thread synchronization practices, its recommended you read the [Synchronization](http://docs.oracle.com/javase/tutorial/essential/concurrency/sync.html) and [Liveness](http://docs.oracle.com/javase/tutorial/essential/concurrency/liveness.html) sections of the Oracle Java Tutorials.
 
-[Full list of Events](http://thelq.github.io/pircbotx/latest/apidocs/org/pircbotx/hooks/events/package-summary.html)
+[Full list of Events](http://pircbotx.github.io/pircbotx/latest/apidocs/org/pircbotx/hooks/events/package-summary.html)
 
-[Full list of Generic Events](http://thelq.github.io/pircbotx/latest/apidocs/org/pircbotx/hooks/types/package-summary.html)
+[Full list of Generic Events](http://pircbotx.github.io/pircbotx/latest/apidocs/org/pircbotx/hooks/types/package-summary.html)
 
 ## ListenerManagers Explained ##
 
@@ -229,13 +229,13 @@ configBuilder.setListenerManager(myListenerManager)
 
 ### Writing your own ###
 
-If none of these ListenerManagers fit your use cases you can write your own by extending the abstract [ListenerManager](http://thelq.github.io/pircbotx/latest/apidocs/org/pircbotx/hooks/managers/ListenerManager.html) class.
+If none of these ListenerManagers fit your use cases you can write your own by extending the abstract [ListenerManager](http://pircbotx.github.io/pircbotx/latest/apidocs/org/pircbotx/hooks/managers/ListenerManager.html) class.
 
 To make things easier its recommended to extend ThreadedListenerManager since it already implements most features that a standard ListenerManager has. It also has been designed to be extendable with several overridable callbacks. Look at the [source code](https://github.com/TheLQ/pircbotx/blob/latest/src/main/java/org/pircbotx/hooks/managers/ThreadedListenerManager.java) to see if it provides a good starting point
 
 # User and Channel objects #
 
-[User](http://thelq.github.io/pircbotx/latest/apidocs/org/pircbotx/User.html) and [Channel](http://thelq.github.io/pircbotx/latest/apidocs/org/pircbotx/Channel.html) objects are mapped together by [UserChannelDao](http://thelq.github.io/pircbotx/latest/apidocs/org/pircbotx/UserChannelDao.html).
+[User](http://pircbotx.github.io/pircbotx/latest/apidocs/org/pircbotx/User.html) and [Channel](http://pircbotx.github.io/pircbotx/latest/apidocs/org/pircbotx/Channel.html) objects are mapped together by [UserChannelDao](http://pircbotx.github.io/pircbotx/latest/apidocs/org/pircbotx/UserChannelDao.html).
 
 Most relevant information can be obtained from the Channel or User that comes with an Event. If you need more information, you can query the UserChannelDao directly, eg
 ```
@@ -252,9 +252,9 @@ DCC is a very powerful tool in IRC allowing direct communication with other clie
 
 DCC works by having users directly connect to each other. That means that for users to directly connect to your bot, your bot needs to be accessible.
 
-IPv4 NAT makes this process more complex (IPv6 users can skip this section). If your bot is running behind a NAT (which most home networks are) then it has a "private" IP address, an address that nobody else can connect to. PircBotX needs your public IP address. Unfortunately PircBotX cannot do this itself, you must provide the address and set it using [setDccInetAddress() in Configuration](http://thelq.github.io/pircbotx/latest/apidocs/org/pircbotx/Configuration.Builder.html#setDccLocalAddress(java.net.InetAddress)). Note that if the server your bot is running from already has a public IP address, this step is not necessary.
+IPv4 NAT makes this process more complex (IPv6 users can skip this section). If your bot is running behind a NAT (which most home networks are) then it has a "private" IP address, an address that nobody else can connect to. PircBotX needs your public IP address. Unfortunately PircBotX cannot do this itself, you must provide the address and set it using [setDccInetAddress() in Configuration](http://pircbotx.github.io/pircbotx/latest/apidocs/org/pircbotx/Configuration.Builder.html#setDccLocalAddress(java.net.InetAddress)). Note that if the server your bot is running from already has a public IP address, this step is not necessary.
 
-Next you need to decide which ports to use. By default PircBotX picks a random free port. If you only wish to use a set amount of ports, put them in the[DCC ports list in Configuration](http://thelq.github.io/pircbotx/latest/apidocs/org/pircbotx/Configuration.Builder.html#setDccPorts%28java.util.List%29). Unless your server has no firewall and is publicly accessible on all ports (not recommended for security reasons), you will need to set a specific range of ports so you can configure your router if you are behind a NAT and firewall. See below.
+Next you need to decide which ports to use. By default PircBotX picks a random free port. If you only wish to use a set amount of ports, put them in the[DCC ports list in Configuration](http://pircbotx.github.io/pircbotx/latest/apidocs/org/pircbotx/Configuration.Builder.html#setDccPorts%28java.util.List%29). Unless your server has no firewall and is publicly accessible on all ports (not recommended for security reasons), you will need to set a specific range of ports so you can configure your router if you are behind a NAT and firewall. See below.
 
 Lastly, you need to configure your firewall to allow connections from those ports and, if you are behind a NAT, setup port forwarding in your router. Consult the manual or Google if you do not know how to do this.
 
@@ -266,7 +266,7 @@ DCC Chat can be useful in situations where private messaging just won't work due
 
 ### Accepting Incoming Chat Requests ###
 
-When a user requests to have a DCC Chat with PircBotX, an [IncomingChatRequestEvent](http://thelq.github.io/pircbotx/latest/apidocs/org/pircbotx/hooks/events/IncomingChatRequestEvent.html) is dispatched. You must [accept()](http://thelq.github.io/pircbotx/latest/apidocs/org/pircbotx/hooks/events/IncomingChatRequestEvent.html#accept%28%29) the request to get the ReceiveChat object. This object is how you will be communicating with the user over DCC.  Following is some example code that accepts and responds to a user's DCC chat.
+When a user requests to have a DCC Chat with PircBotX, an [IncomingChatRequestEvent](http://pircbotx.github.io/pircbotx/latest/apidocs/org/pircbotx/hooks/events/IncomingChatRequestEvent.html) is dispatched. You must [accept()](http://pircbotx.github.io/pircbotx/latest/apidocs/org/pircbotx/hooks/events/IncomingChatRequestEvent.html#accept%28%29) the request to get the ReceiveChat object. This object is how you will be communicating with the user over DCC.  Following is some example code that accepts and responds to a user's DCC chat.
 
 ```
 public class DccIncomingChatExample extends ListenerAdapter {
@@ -291,7 +291,7 @@ public class DccIncomingChatExample extends ListenerAdapter {
 
 ### Creating Outgoing Chat Requests ###
 
-When PircBotX wants to create a DCC chat with another user, you must send a request with [user.send().dccChat()](http://thelq.github.io/pircbotx/latest/apidocs/org/pircbotx/output/OutputUser.html#dccChat%28%29).
+When PircBotX wants to create a DCC chat with another user, you must send a request with [user.send().dccChat()](http://pircbotx.github.io/pircbotx/latest/apidocs/org/pircbotx/output/OutputUser.html#dccChat%28%29).
 
 Following is some example code on how to use this. Note that here its triggered when a user says `?chat` in a channel.
 
@@ -330,9 +330,9 @@ DCC Filesharing is another useful feature of DCC for some bots. It allows PircBo
 
 ### Accepting Incoming Files ###
 
-When a user is attempting to send PircBotX a file, a [IncomingFileTransferEvent](http://thelq.github.io/pircbotx/latest/apidocs/org/pircbotx/hooks/events/IncomingFileTransferEvent.html) is dispatched. You simply need to give a file for PircBotX to write to.
+When a user is attempting to send PircBotX a file, a [IncomingFileTransferEvent](http://pircbotx.github.io/pircbotx/latest/apidocs/org/pircbotx/hooks/events/IncomingFileTransferEvent.html) is dispatched. You simply need to give a file for PircBotX to write to.
 
-The following example will accept _any_ file and write it to the temp directory. Note that this method blocks until the file is finished writing. From another thread you can get status information like progress, size, transfer rate, etc from [ReceiveFileTransfer]( http://thelq.github.io/pircbotx/latest/apidocs/org/pircbotx/dcc/ReceiveFileTransfer.html).
+The following example will accept _any_ file and write it to the temp directory. Note that this method blocks until the file is finished writing. From another thread you can get status information like progress, size, transfer rate, etc from [ReceiveFileTransfer]( http://pircbotx.github.io/pircbotx/latest/apidocs/org/pircbotx/dcc/ReceiveFileTransfer.html).
 
 ```
 public class DccOutgoingChatExample extends ListenerAdapter {
@@ -358,7 +358,7 @@ Some important notes
 
 ### Sending Files ###
 
-To send a file, you must send the The only information you need is the file to send and the target user. Simply call [PircBotX.dccSendFile()](http://thelq.github.io/pircbotx/latest/apidocs/org/pircbotx/PircBotX.html#dccSendFile%28java.io.File,%20org.pircbotx.User,%20int%29).
+To send a file, you must send the The only information you need is the file to send and the target user. Simply call [PircBotX.dccSendFile()](http://pircbotx.github.io/pircbotx/latest/apidocs/org/pircbotx/PircBotX.html#dccSendFile%28java.io.File,%20org.pircbotx.User,%20int%29).
 
 Following is an example that sends a file when the user says `?sendFile` in the channel
 
@@ -380,7 +380,7 @@ Some important notes
 
 # Support for Operators, Voice, HalfOps, SuperOps and Owners #
 
-PircBotX fully supports [Operator (+o)](http://thelq.github.io/pircbotx/latest/apidocs/org/pircbotx/hooks/events/OpEvent.html), [Voice (+v)](http://thelq.github.io/pircbotx/latest/apidocs/org/pircbotx/hooks/events/VoiceEvent.html), [HalfOp (+h)](http://thelq.github.io/pircbotx/latest/apidocs/org/pircbotx/hooks/events/HalfOpEvent.html), [SuperOp (+a)](http://thelq.github.io/pircbotx/latest/apidocs/org/pircbotx/hooks/events/SuperOpEvent.html), and [Owner (+q)](http://thelq.github.io/pircbotx/latest/apidocs/org/pircbotx/hooks/events/OwnerEvent.html) user modes.
+PircBotX fully supports [Operator (+o)](http://pircbotx.github.io/pircbotx/latest/apidocs/org/pircbotx/hooks/events/OpEvent.html), [Voice (+v)](http://pircbotx.github.io/pircbotx/latest/apidocs/org/pircbotx/hooks/events/VoiceEvent.html), [HalfOp (+h)](http://pircbotx.github.io/pircbotx/latest/apidocs/org/pircbotx/hooks/events/HalfOpEvent.html), [SuperOp (+a)](http://pircbotx.github.io/pircbotx/latest/apidocs/org/pircbotx/hooks/events/SuperOpEvent.html), and [Owner (+q)](http://pircbotx.github.io/pircbotx/latest/apidocs/org/pircbotx/hooks/events/OwnerEvent.html) user modes.
 
 Note that the latter 3 (Halfop, Superop, and Owner) are non-standard and might not be supported on every IRC server. On some server the mode letter could mean something entirely different.
 
@@ -429,7 +429,7 @@ By default all Listeners run in their own separate threads. This means that you 
 
 Lets say that you want to have a conversation with a user or want to get multiple lines from someone or something in one batch (NickServ help for example). In PircBot there isn't a clear, easy way to accomplish this (create a field that holds the content, onMessage adds to it, somehow figures out that its finished + figuring out how to prevent other unrelated onMessage from adding)
 
-PircBotX 1.9 introduces a new class called [WaitForQueue](http://thelq.github.io/pircbotx/latest/apidocs/org/pircbotx/hooks/WaitForQueue.html) to solve this problem, which queues up received events for later processing.
+PircBotX 1.9 introduces a new class called [WaitForQueue](http://pircbotx.github.io/pircbotx/latest/apidocs/org/pircbotx/hooks/WaitForQueue.html) to solve this problem, which queues up received events for later processing.
 
 Following is a simple listener to demonstrate this (This is also in the [PircBotXExample class](https://github.com/TheLQ/pircbotx/blob/latest/src/test/java/org/pircbotx/impl/PircBotXExample.java):
 ```
@@ -475,7 +475,7 @@ int botPort = Integer.valueOf(MDC.get("pircbotx.port"));
 ```
 
 ## Framework Friendly ##
-With the Listener and Event system you now have the power to easily and cleanly integrate into a higher level framework. You can wrap functionality of events and even do most of your work by just implementing the [ListenerManager interface](http://thelq.github.io/pircbotx/latest/apidocs/org/pircbotx/hooks/managers/ListenerManager.html) or by extending one of the existing ListenerManagers.
+With the Listener and Event system you now have the power to easily and cleanly integrate into a higher level framework. You can wrap functionality of events and even do most of your work by just implementing the [ListenerManager interface](http://pircbotx.github.io/pircbotx/latest/apidocs/org/pircbotx/hooks/managers/ListenerManager.html) or by extending one of the existing ListenerManagers.
 
 ## Support for Maven ##
 PircBot didn't provide any Maven support, making life difficult for Maven users and projects. PircBotX though is built entirely with Maven and is available in Maven central (see the downloading section on the Home Page)
@@ -491,7 +491,7 @@ bot.sendMessage(channel, user, "Some Message"); //Sends "User: Some Message" to 
 bot.sendRawLine("PRIVMSG #channel :Some Message");
 ```
 
-However an even easier way is provided by PircBotX: [event.respond()](http://thelq.github.io/pircbotx/latest/apidocs/org/pircbotx/hooks/Event.html#respond%28java.lang.String%29).
+However an even easier way is provided by PircBotX: [event.respond()](http://pircbotx.github.io/pircbotx/latest/apidocs/org/pircbotx/hooks/Event.html#respond%28java.lang.String%29).
 
 Consider the following Listener
 ```
@@ -501,19 +501,19 @@ public void onMessage(MessageEvent event) {
 }
 ```
 
-The [bot.sendMessage()](http://thelq.github.io/pircbotx/latest/apidocs/org/pircbotx/PircBotX.html#sendMessage%28org.pircbotx.Channel,%20org.pircbotx.User,%20java.lang.String%29) line looks very ugly. And it can get uglier with different parameters, different ways to get a user, and longer messages.
+The [bot.sendMessage()](http://pircbotx.github.io/pircbotx/latest/apidocs/org/pircbotx/PircBotX.html#sendMessage%28org.pircbotx.Channel,%20org.pircbotx.User,%20java.lang.String%29) line looks very ugly. And it can get uglier with different parameters, different ways to get a user, and longer messages.
 
 The fix? Simply replace that line with this
 ```
 event.respond("The current time is " + new Date());
 ```
 
-Here [MessageEvent](http://thelq.github.io/pircbotx/latest/apidocs/org/pircbotx/hooks/events/MessageEvent.html) already knows where most people are going to send a message when they receive a MessageEvent: To the channel that the message came from in "Username: Message" format. The respond() method prvoides a simple quick shortcut to that long line. And when the event doesn't send it to where you want the message to go (perhaps you want to private message a user for using bad language in the channel), you can call the longer version instead
+Here [MessageEvent](http://pircbotx.github.io/pircbotx/latest/apidocs/org/pircbotx/hooks/events/MessageEvent.html) already knows where most people are going to send a message when they receive a MessageEvent: To the channel that the message came from in "Username: Message" format. The respond() method prvoides a simple quick shortcut to that long line. And when the event doesn't send it to where you want the message to go (perhaps you want to private message a user for using bad language in the channel), you can call the longer version instead
 
 ## Unified Exception Handling ##
 Exception handling is something that needs to be treated very specially. When PircBot encounters a problem, it just prints to the console without giving much room for handling. When PircBotX encounters a problem, it gives you a chance to catch and handle the Exception _before_ printing it to the console (the default action, which is easily changeable)
 
-By extending an existing [ListenerManager](http://thelq.github.io/pircbotx/latest/apidocs/org/pircbotx/hooks/managers/ListenerManager.html) or creating your own you can capture all the Exceptions that are thrown by your Listeners. Then you queue them up to be sent via a PM to you, an email, or some other system. You can also respond to the user telling them that the bot isn't working right now. This allows you to get and handle Exceptions immediately instead of discovering them when going over your logs after many user complaints.
+By extending an existing [ListenerManager](http://pircbotx.github.io/pircbotx/latest/apidocs/org/pircbotx/hooks/managers/ListenerManager.html) or creating your own you can capture all the Exceptions that are thrown by your Listeners. Then you queue them up to be sent via a PM to you, an email, or some other system. You can also respond to the user telling them that the bot isn't working right now. This allows you to get and handle Exceptions immediately instead of discovering them when going over your logs after many user complaints.
 
 # PircBotX Lifecycle #
 
