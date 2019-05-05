@@ -25,7 +25,7 @@ Explained:
 * `setOnJoinWhoEnabled(false)` is required as twitch doesn't support the WHO command. This also means every user's getLogin()/getIdent() and getHostname() will be null until they talk, because that's the first time their full hostmask is sent. From Issue #248
 *  `.addCapHandler(new EnableCapHandler("twitch.tv/membership"))` is recommended as twitch by default doesn't send JOIN, PART, and NAMES responses. This means the channel will confusingly only have 1 user: the bot itself. 
 
-Optionally you can enable IRCv3 Message Tags as defined here ( https://github.com/justintv/Twitch-API/blob/master/IRC.md#tags ) for more information about the user with:
+Optionally you can enable IRCv3 Message Tags as defined here ( https://dev.twitch.tv/docs/irc/tags/ ) for more information about the user with:
 
 ```
 .addCapHandler(new EnableCapHandler("twitch.tv/tags"))
