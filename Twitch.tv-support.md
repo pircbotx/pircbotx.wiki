@@ -1,6 +1,6 @@
 Twitch.tv runs a custom IRC server that doesn't support the full IRC protocol. This has required some tweaks in [**PircBotX 2.1**, see the DevVersion page for how to get it](DevVersion)
 
-First to connect you need an OAuth token as specified here: http://help.twitch.tv/customer/portal/articles/1302780-twitch-irc
+First to connect you need an OAuth token as specified here: https://dev.twitch.tv/docs/irc/guide/#connecting-to-twitch-irc
 
 The connect section translates to
 
