@@ -9,7 +9,7 @@ new Configuration.Builder()
 	.setAutoNickChange(false) //Twitch doesn't support multiple users
 	.setOnJoinWhoEnabled(false) //Twitch doesn't support WHO command
 	.setCapEnabled(true)
-	.addCapHandler(new EnableCapHandler("twitch.tv/membership")) //Twitch by default doesn't send JOIN, PART, and NAMES unless you request it, see https://github.com/justintv/Twitch-API/blob/master/IRC.md#membership
+	.addCapHandler(new EnableCapHandler("twitch.tv/membership")) //Twitch by default doesn't send JOIN, PART, and NAMES unless you request it, see https://dev.twitch.tv/docs/irc/guide/#twitch-irc-capabilities
 
 	.addServer("irc.twitch.tv")
 	.setName("MyTwitchUsername") //Your twitch.tv username
