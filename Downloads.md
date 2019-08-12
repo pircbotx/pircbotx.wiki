@@ -1,10 +1,10 @@
-**Current Version: 2.2**
+**Current Version: 2.1**
 
 # Maven #
 
 Using Maven is recommended as PircBotX and its dependencies will be downloaded automatically.
 
-Add the following to the `<dependencies>` section in your pom.xml. [Click here for Ivy, Gradle, and other configs](http://search.maven.org/#artifactdetails|org.pircbotx|pircbotx|2.2|jar).
+Add the following to the `<dependencies>` section in your pom.xml. [Click here for Ivy, Gradle, and other configs](http://search.maven.org/#artifactdetails|org.pircbotx|pircbotx|2.1|jar).
 
 ```
 <dependency>
@@ -12,6 +12,12 @@ Add the following to the `<dependencies>` section in your pom.xml. [Click here f
         <artifactId>pircbotx</artifactId>
         <version>2.1</version>
 </dependency>
+```
+
+You can also use Gradle:
+
+```
+compile group: 'org.pircbotx', name: 'pircbotx', version: '2.1'
 ```
 
 See Logging section below
