@@ -252,9 +252,9 @@ DCC is a very powerful tool in IRC allowing direct communication with other clie
 
 DCC works by having users directly connect to each other. That means that for users to directly connect to your bot, your bot needs to be accessible.
 
-IPv4 NAT makes this process more complex (IPv6 users can skip this section). If your bot is running behind a NAT (which most home networks are) then it has a "private" IP address, an address that nobody else can connect to. PircBotX needs your public IP address. Unfortunately PircBotX cannot do this itself, you must provide the address and set it using [setDccInetAddress() in Configuration](http://pircbotx.github.io/pircbotx/latest/apidocs/org/pircbotx/Configuration.Builder.html#setDccLocalAddress(java.net.InetAddress)). Note that if the server your bot is running from already has a public IP address, this step is not necessary.
+IPv4 NAT makes this process more complex (IPv6 users can skip this section). If your bot is running behind a NAT (which most home networks are) then it has a "private" IP address, an address that nobody else can connect to. PircBotX needs your public IP address. Unfortunately PircBotX cannot do this itself, you must provide the address and set it using [setDccPublicAddress() in Configuration](http://pircbotx.github.io/pircbotx/latest/apidocs/org/pircbotx/Configuration.Builder.html#setDccPublicAddress-java.net.InetAddress-). Note that if the server your bot is running from already has a public IP address, this step is not necessary.
 
-Next you need to decide which ports to use. By default PircBotX picks a random free port. If you only wish to use a set amount of ports, put them in the[DCC ports list in Configuration](http://pircbotx.github.io/pircbotx/latest/apidocs/org/pircbotx/Configuration.Builder.html#setDccPorts%28java.util.List%29). Unless your server has no firewall and is publicly accessible on all ports (not recommended for security reasons), you will need to set a specific range of ports so you can configure your router if you are behind a NAT and firewall. See below.
+Next you need to decide which ports to use. By default PircBotX picks a random free port. If you only wish to use a set amount of ports, put them in the [DCC ports list in Configuration](http://pircbotx.github.io/pircbotx/latest/apidocs/org/pircbotx/Configuration.Builder.html#setDccPorts-java.util.List-). Unless your server has no firewall and is publicly accessible on all ports (not recommended for security reasons), you will need to set a specific range of ports so you can configure your router if you are behind a NAT and firewall. See below.
 
 Lastly, you need to configure your firewall to allow connections from those ports and, if you are behind a NAT, setup port forwarding in your router. Consult the manual or Google if you do not know how to do this.
 
@@ -332,51 +332,71 @@ DCC Filesharing is another useful feature of DCC for some bots. It allows PircBo
 
 When a user is attempting to send PircBotX a file, a [IncomingFileTransferEvent](http://pircbotx.github.io/pircbotx/latest/apidocs/org/pircbotx/hooks/events/IncomingFileTransferEvent.html) is dispatched. You simply need to give a file for PircBotX to write to.
 
-The following example will accept _any_ file and write it to the temp directory. Note that this method blocks until the file is finished writing. From another thread you can get status information like progress, size, transfer rate, etc from [ReceiveFileTransfer]( http://pircbotx.github.io/pircbotx/latest/apidocs/org/pircbotx/dcc/ReceiveFileTransfer.html).
+The following example will accept _any_ file and write it to the temp directory. From another thread you can get status information like progress, size, transfer rate, etc from [ReceiveFileTransfer]( http://pircbotx.github.io/pircbotx/latest/apidocs/org/pircbotx/dcc/ReceiveFileTransfer.html).
 
 ```
-public class DccOutgoingChatExample extends ListenerAdapter {
-	@Override
-	public void onIncomingFileTransfer(IncomingFileTransferEvent event) throws Exception {
-		//Generate a file prefix
-		String prefix = "pircbotxFile" + System.currentTimeMillis() + "-";
-		//File suffix is the original filename plus .txt to prevent executables
-		String suffix = event.getSafeFilename() + ".txt";
-		//Create this file in the temp directory
-		File file = File.createTempFile(prefix, suffix);
-		
-		//Receive the file from the user
-		event.accept(file).transfer();
-	}
+public class DccIncomingFileExample extends ListenerAdapter {
+        @Override
+        public void onIncomingFileTransfer(IncomingFileTransferEvent event) throws Exception {
+            super.onIncomingFileTransfer(event);
+            // Create Path using your download directory
+            Path path = Paths.get("/upload/" + event.getSafeFilename());
+
+            ReceiveFileTransfer fileTransfer;
+            // If the file exists, resume from a position
+            if (path.toFile().exists()) {
+                // Use BasicFileAttributes to find position to resume
+                fileTransfer = event.acceptResume(path.toFile(),
+                        Files.readAttributes(path, BasicFileAttributes.class).size());
+            }
+            // Accept a new file
+            else {
+                fileTransfer = event.accept(path.toFile());
+            }
+
+            // Give ReceiveFileTransfer to a new tracking thread or block here
+            // with a while (fileTransfer.getFileTransferStatus().isFinished()) loop
+            fileTransfer.getFileTransferStatus().getAverageBytesPerSecond();
+
+        }
 }
 ```
 
 Some important notes
   1. Watch out for executable files -  Its highly recommended to block files that end with `.exe` or `.sh`. There are very few reasons why your bot should accept executable files. On linux, make sure uploaded don't have the executable permission
-  1. You can put files anywhere, not just the temp directory. For example you can put them in a `/upload` folder in your bot's folder.
-  1. Watch out for duplicate file names - Sometimes you may get filenames that already exist in your directory. Its therefore recommended to add some kind of prefix or suffix, eg a file ID that's incremented each time a file is uploaded
+  2. You can put files anywhere, not just the temp directory. For example you can put them in a `/upload` folder in your bot's folder.
 
 ### Sending Files ###
 
-To send a file, you must send the The only information you need is the file to send and the target user. Simply call [PircBotX.dccSendFile()](http://pircbotx.github.io/pircbotx/latest/apidocs/org/pircbotx/PircBotX.html#dccSendFile%28java.io.File,%20org.pircbotx.User,%20int%29).
+To send a file, the only information needed is the file to send and the target user. Simply call [PircBotX.dccFile()](http://pircbotx.github.io/pircbotx/latest/apidocs/org/pircbotx/output/OutputUser.html#dccFile-java.io.File-).
 
-Following is an example that sends a file when the user says `?sendFile` in the channel
+The following is an example that sends a file when the user says `?sendFile` in the channel.
+From another thread you can get status information like progress, size, transfer rate, etc from [SendFileTransfer]( http://pircbotx.github.io/pircbotx/latest/apidocs/org/pircbotx/dcc/SendFileTransfer.html).
 
 ```
-public class DccOutgoingChatExample extends ListenerAdapter {
-	@Override
-	public void onMessage(MessageEvent event) throws Exception {
-		//Only trigger when the user says ?sendFile
-		if (event.getMessage().startsWith("?sendFile"))
-			//Send the file output.txt
-			event.getUser().send().dccFile(new File("C:/output.txt")).transfer();
-	}
+public class DccOutgoingFileExample extends ListenerAdapter {
+        @Override
+        public void onMessage(MessageEvent event) throws Exception {
+            super.onMessage(event);
+            // Only trigger when the user says ?sendFile
+            if (event.getMessage().startsWith("?sendFile")) {
+                // Create Path using your files directory
+                Path path = Paths.get("/upload/output.txt");
+                if (path.toFile().exists()) {
+                    // Send the file to the user
+                    SendFileTransfer fileTransfer = event.getUser().send().dccFile(path.toFile());
+                    // Give SendFileTransfer to a new tracking thread or block here
+                    // with a while (fileTransfer.getFileTransferStatus().isFinished()) loop
+                    fileTransfer.getFileTransferStatus().getAverageBytesPerSecond();
+                }
+            }
+        }
 }
 ```
 
 Some important notes
   1. Watch out for attacks if the user selects a file by filename - For example if the user says `?sendFile output.txt` to get the `output.txt` file, be sure the user doesn't say `?sendfile ../../somefile.txt` to get the `somefile.txt` file 2 directories up from your upload folder. Either strip out everything but the filename or do some checks on the file making sure its coming from a directory you expect it to come from
-  1. Be careful distributing uploaded files - Even if you don't execute user submitted files (preventing executing viruses), storing and sharing viruses isn't much better. Make sure the files your sharing are files you really want to share.
+  2. Be careful distributing uploaded files - Even if you don't execute user submitted files (preventing executing viruses), storing and sharing viruses isn't much better. Make sure the files your sharing are files you really want to share.
 
 # Support for Operators, Voice, HalfOps, SuperOps and Owners #
 
