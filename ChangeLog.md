@@ -1,12 +1,37 @@
 Information about new features and bugfixes in each PircBotX release
 
-## 2.2 - In Development ##
+## 2.3 - In Development ##
 
 Want to upgrade early? Head over to [DevVersion](DevVersion) for information on how.
 
 Note until release this section might be out of date. [For the most recent changes see the repository commit log](https://github.com/TheLQ/pircbotx/commits/master)
 
 TODO
+
+## 2.2 - November 2018 ##
+
+1. Feature: added to builder: nickservCustomMessage, nickservDelayJoinTime and userModeHideRealHost #292
+1. Feature: New config option socketConnectTimeout (#315)
+1. Feature: Added Background Colors (#316)
+1. Feature: Add field to check if user has a secure connection when performing a whois  (#340)
+1. Feature: Pass more data to UnknownEvents so consumers have more option (#318)
+1. Feature: More dynamic way of handling delays (#345)
+1. Feature: WHOIS register if user is IRCop
+
+
+1. Bug fix: Correct order of HALFOP and OP User Levels (#307)
+1. Bug fix: Unescape IRCv3 Message tag values (#329)
+1. Bug fix: make sure WHO <user> doesn't throw exception (#342)
+1. Bug fix: Generify getV3Tags (#319)
+1. Bug fix: Multiple quality improvements (#312)
+1. Bug fix: ActionEvent.respond() should not start infinite recursion loop ( 0eb2bde)
+1. Bug fix: Fix NPE in mode handling (#361 #362)
+1. Bug fix: Do not crash when parsing +L channel mode
+1. Bug fix: Consume +f channel mode options
+
+
+
+
 
 ## 2.1 - January 24, 2016 ##
 
