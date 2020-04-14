@@ -21,8 +21,6 @@ See Logging section below
 
 # JARs #
 
-[Download PircBotX 2.1 JAR](http://search.maven.org/remotecontent?filepath=org/pircbotx/pircbotx/2.1/pircbotx-2.1.jar)
-
 PircBotX depends on the following libraries. You need to download the latest version from their site:
   * [Apache Commons Lang 3](https://commons.apache.org/proper/commons-lang/)
   * [Google Guava](https://code.google.com/p/guava-libraries/)
