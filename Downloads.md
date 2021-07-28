@@ -1,4 +1,3 @@
-**Current Version: 2.2**
 
 # Maven #
 
