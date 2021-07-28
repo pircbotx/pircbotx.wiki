@@ -2,7 +2,6 @@
 
 # Maven #
 
-Using Maven is recommended as PircBotX and its dependencies will be downloaded automatically.
 We no longer upload release jars to maven central, instead we refer to using jitpack.io : https://jitpack.io/#pircbotx/pircbotx
 
 Add the following to the `<dependencies>` section in your pom.xml. [Click here for Ivy, Gradle, and other configs]
