@@ -22,7 +22,7 @@ Add server auth to your `$HOME/.m2/settings.xml`
 ### Snapshot
 
 ```
-mvn deploy -Pcomplete-build,release -Dmaven.deploy.skip=true
+mvn process-sources deploy -Pcomplete-build,release -Dmaven.deploy.skip=true
 # Test local env
 # Then remove deploy skip
 ```
@@ -32,3 +32,9 @@ mvn deploy -Pcomplete-build,release -Dmaven.deploy.skip=true
 TODO https://central.sonatype.org/publish/publish-maven/#performing-a-release-deployment
 
 ## Javadocs
+
+`process-sources` first to generate delombok sources
+
+```
+mvn clean process-sources site -P complete-build
+```
