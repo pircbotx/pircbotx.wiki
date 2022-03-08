@@ -6,12 +6,6 @@
 
 **[Getting Support](Support)**
 
-## Legacy documentation
-
-[Migration Guide to 2.0](MigrationGuide2)
-
-[Major differences from PircBot](DifferencesFromPircBot)
-
 # Releases and Snapshot
 
 [Downloads](Downloads)
@@ -29,3 +23,9 @@
 [Releasing](Releasing)
 
 [Project Reports](http://pircbotx.github.io/pircbotx/latest/project-reports.html) ([snapshot](http://pircbotx.github.io/pircbotx/snapshot/project-reports.html))
+
+## Legacy documentation
+
+[Migration Guide to 2.0](MigrationGuide2)
+
+[Major differences from PircBot](DifferencesFromPircBot)
