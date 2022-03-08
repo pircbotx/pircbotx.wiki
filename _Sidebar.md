@@ -4,6 +4,8 @@
 
 [JavaDocs](http://pircbotx.github.io/pircbotx/latest/apidocs/) ([snapshot](http://pircbotx.github.io/pircbotx/snapshot/apidocs/))
 
+[Twitch.tv support](Twitch.tv support)
+
 **[Getting Support](Support)**
 
 # Releases and Snapshot
