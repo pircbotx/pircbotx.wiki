@@ -10,7 +10,7 @@ Add the following to the `<dependencies>` section in your pom.xml. [Click here f
 <dependency>
     <groupId>com.github.pircbotx</groupId>
     <artifactId>pircbotx</artifactId>
-    <version>2.2</version>
+    <version>v2.3</version>
 </dependency>
 ```
 
